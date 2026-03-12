@@ -1,0 +1,48 @@
+# ---- Python / venv ----
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- Project heavy artifacts (do not commit) ----
+# KILT/Wiki snapshot + derived stores
+data/kilt_knowledgesource.json
+data/docstore.sqlite
+data/*.sqlite
+data/**/*.sqlite
+
+# task data (we can re-download)
+data/tasks/*.jsonl
+data/tasks/**/*.jsonl
+
+# retrieval outputs / metrics / logs
+predictions/
+eval/
+runs/
+logs/
+
+# indexes and downloaded baseline assets
+indexes/
+models/
+
+data/
+
+dataset*/

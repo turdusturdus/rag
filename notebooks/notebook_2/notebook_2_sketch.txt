@@ -1,0 +1,10 @@
+Zadania
+
+1. Skonfiguruj usługę MinIO której katalog roboczy znajdzie się w korzeniu projektu /rag. Przetestuj działanie usługi z poziomu innego urządzenia w LAN(192.168.101.12).
+2. Dokonaj podstawowej konfiguracji usługi vast.ai API dla wybranego GPU oraz zrealizuj prosty test echo
+3. Stwórz testowe kontenery docker, każdy kolejny będzie rozbudowaną wersją poprzedniego, uruchom je na usłudze vast.ai, po zrealizowaniu skryptu sesja z vast.ai powinna zostać zakończona. Kontenery:
+    3.1. skrypt wysyłający wiadomość zwrotną
+    3.2. skrypt wykonujący podstawową operację na GPU i zwracającą wynik
+    3.3. skrypt komunikujący się z MinIO
+    3.4. kontener powininen zawierać zależności z środowiska uruchomieniowego venv projektu (~/Studia/magisterka/rag/.venv/share/jupyter/kernels/python3), oraz wykonać podstawową operację korzystającą z wyybranej biblioteki z venv
+4. Stwórz kontener docker odtwarzający proces tworzenia indeksu bm25 oraz realizacji kilt testu odpowiednio tak jak w notebook_1. Wszystkie potrzebne pliki, modele, indeksy i dane zostaną pobrane z MinIO, wynik zostanie również zapisany w MinIO. Po zrealizowaniu skryptu sesja z vast.ai powinna zostać zakończona.

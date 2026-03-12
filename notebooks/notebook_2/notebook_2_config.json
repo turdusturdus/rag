@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "network": {
+    "lan_test_host": "192.168.101.12"
+  },
+  "minio": {
+    "root_dir": "/home/suduvis/Studia/magisterka/rag/minio/data",
+    "config_dir": "/home/suduvis/Studia/magisterka/rag/minio/config",
+    "api_port": 9000,
+    "console_port": 9001,
+    "alias": "rag-local",
+    "bucket": "rag-demo",
+    "root_user": "minioadmin",
+    "root_password_masked": "**********"
+  },
+  "vast_ai": {
+    "cli_cmd": "vast",
+    "instance_label": "rag-notebook-2",
+    "default_image": "nvidia/cuda:12.4.1-runtime-ubuntu22.04",
+    "ssh_port": 22,
+    "onstart_script": "/home/suduvis/Studia/magisterka/rag/scripts/vast_onstart.sh"
+  },
+  "docker": {
+    "workspace_dir": "/home/suduvis/Studia/magisterka/rag/docker/notebook_2",
+    "images": {
+      "echo": "rag/notebook2:echo",
+      "cuda": "rag/notebook2:cuda",
+      "minio": "rag/notebook2:minio",
+      "venv": "rag/notebook2:venv",
+      "bm25": "rag/notebook2:bm25"
+    }
+  },
+  "python_env": {
+    "venv_dir": "/home/suduvis/Studia/magisterka/rag/.venv",
+    "kernel_dir": "/home/suduvis/Studia/magisterka/rag/.venv/share/jupyter/kernels/python3"
+  }
+}
