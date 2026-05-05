@@ -1,0 +1,21 @@
+[Unit]
+Description=MinIO dla projektu /rag
+Documentation=https://min.io/docs/minio/linux/index.html
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=suduvis
+Group=suduvis
+WorkingDirectory=/home/suduvis/Studia/magisterka/rag
+EnvironmentFile=/home/suduvis/Studia/magisterka/rag/minio/minio.env
+ExecStart=/home/suduvis/Studia/magisterka/rag/minio/bin/minio server ${MINIO_VOLUMES}
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+TasksMax=infinity
+TimeoutStopSec=20
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,878 @@
+.
+├── data
+│   ├── kilt_knowledgesource.jsonl
+│   ├── kilt_knowledgesource_preprocessed.jsonl
+│   ├── nq-dev-kilt.jsonl
+│   ├── nq-test-kilt.jsonl
+│   ├── nq-train-kilt.jsonl
+│   ├── nq-train-kilt.original.jsonl
+│   └── psgs_w100.jsonl
+├── dataset_ks_1000MB__tasks_0p05pct
+│   ├── dev.jsonl
+│   ├── passages.jsonl -> /home/suduvis/Studia/magisterka/rag/dataset_ks_1000MB__tasks_1pct/passages.jsonl
+│   ├── statistics.json
+│   ├── test.jsonl
+│   └── train.jsonl
+├── dataset_ks_1000MB__tasks_0p1pct
+│   ├── dev.jsonl
+│   ├── passages.jsonl -> /home/suduvis/Studia/magisterka/rag/dataset_ks_1000MB__tasks_1pct/passages.jsonl
+│   ├── statistics.json
+│   ├── test.jsonl
+│   └── train.jsonl
+├── dataset_ks_1000MB__tasks_1pct
+│   ├── _lucene_collection
+│   │   └── passages.jsonl -> /home/suduvis/Studia/magisterka/rag/dataset_ks_1000MB__tasks_1pct/passages.jsonl
+│   ├── bm25
+│   │   └── lucene.psgs_w100
+│   │       ├── _0.fdm
+│   │       ├── _0.fdt
+│   │       ├── _0.fdx
+│   │       ├── _0.fnm
+│   │       ├── _0.nvd
+│   │       ├── _0.nvm
+│   │       ├── _0.si
+│   │       ├── _0.tvd
+│   │       ├── _0.tvm
+│   │       ├── _0.tvx
+│   │       ├── _0_Lucene90_0.dvd
+│   │       ├── _0_Lucene90_0.dvm
+│   │       ├── _0_Lucene99_0.doc
+│   │       ├── _0_Lucene99_0.pos
+│   │       ├── _0_Lucene99_0.tim
+│   │       ├── _0_Lucene99_0.tip
+│   │       ├── _0_Lucene99_0.tmd
+│   │       ├── segments_1
+│   │       └── write.lock
+│   ├── bm25.test.metrics.txt
+│   ├── dev.jsonl
+│   ├── passages.jsonl
+│   ├── predictions
+│   │   └── bm25.test.jsonl
+│   ├── statistics.json
+│   ├── test.jsonl
+│   └── train.jsonl
+├── dataset_ks_100MB__tasks_0p05pct
+│   ├── _lucene_collection
+│   │   └── passages.jsonl -> /home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_0p3pct/passages.jsonl
+│   ├── bm25
+│   │   └── lucene.psgs_w100
+│   │       ├── _0.fdm
+│   │       ├── _0.fdt
+│   │       ├── _0.fdx
+│   │       ├── _0.fnm
+│   │       ├── _0.nvd
+│   │       ├── _0.nvm
+│   │       ├── _0.si
+│   │       ├── _0.tvd
+│   │       ├── _0.tvm
+│   │       ├── _0.tvx
+│   │       ├── _0_Lucene90_0.dvd
+│   │       ├── _0_Lucene90_0.dvm
+│   │       ├── _0_Lucene99_0.doc
+│   │       ├── _0_Lucene99_0.pos
+│   │       ├── _0_Lucene99_0.tim
+│   │       ├── _0_Lucene99_0.tip
+│   │       ├── _0_Lucene99_0.tmd
+│   │       ├── segments_1
+│   │       └── write.lock
+│   ├── bm25.test.metrics.txt
+│   ├── dev.jsonl
+│   ├── passages.jsonl -> /home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_0p3pct/passages.jsonl
+│   ├── predictions
+│   │   └── bm25.test.jsonl
+│   ├── statistics.json
+│   ├── test.jsonl
+│   └── train.jsonl
+├── dataset_ks_100MB__tasks_0p1pct
+│   ├── dev.jsonl
+│   ├── passages.jsonl -> /home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_0p3pct/passages.jsonl
+│   ├── statistics.json
+│   ├── test.jsonl
+│   └── train.jsonl
+├── dataset_ks_100MB__tasks_0p3pct
+│   ├── _lucene_collection
+│   │   └── passages.jsonl -> /home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_0p3pct/passages.jsonl
+│   ├── bm25
+│   │   └── lucene.psgs_w100
+│   │       ├── _0.fdm
+│   │       ├── _0.fdt
+│   │       ├── _0.fdx
+│   │       ├── _0.fnm
+│   │       ├── _0.nvd
+│   │       ├── _0.nvm
+│   │       ├── _0.si
+│   │       ├── _0.tvd
+│   │       ├── _0.tvm
+│   │       ├── _0.tvx
+│   │       ├── _0_Lucene90_0.dvd
+│   │       ├── _0_Lucene90_0.dvm
+│   │       ├── _0_Lucene99_0.doc
+│   │       ├── _0_Lucene99_0.pos
+│   │       ├── _0_Lucene99_0.tim
+│   │       ├── _0_Lucene99_0.tip
+│   │       ├── _0_Lucene99_0.tmd
+│   │       ├── segments_1
+│   │       └── write.lock
+│   ├── bm25.test.metrics.txt
+│   ├── dev.jsonl
+│   ├── passages.jsonl
+│   ├── predictions
+│   │   └── bm25.test.jsonl
+│   ├── statistics.json
+│   ├── test.jsonl
+│   └── train.jsonl
+├── dataset_ks_100MB__tasks_1pct
+│   └── passages.jsonl
+├── dataset_ks_100MB__tasks_3pct
+│   ├── dev.jsonl
+│   ├── passages.jsonl
+│   ├── statistics.json
+│   ├── test.jsonl
+│   └── train.jsonl
+├── dataset_ks_10MB__tasks_0p3pct
+│   └── passages.jsonl
+├── dataset_ks_300MB__tasks_10pct
+│   └── passages.jsonl
+├── dataset_ks_300MB__tasks_1pct
+│   ├── dev.jsonl
+│   ├── passages.jsonl
+│   ├── statistics.json
+│   ├── test.jsonl
+│   └── train.jsonl
+├── dataset_ks_300MB__tasks_2pct
+│   └── passages.jsonl
+├── docker
+│   └── notebook_2
+├── minio
+│   ├── bin
+│   │   └── minio
+│   ├── config
+│   ├── data
+│   │   └── rag-test
+│   │       ├── local-tests
+│   │       │   ├── minio_local_test_20260318_171058.txt
+│   │       │   ├── minio_local_test_20260318_172213.txt
+│   │       │   ├── minio_local_test_20260318_174228.txt
+│   │       │   ├── minio_local_test_20260318_181026.txt
+│   │       │   ├── minio_local_test_20260318_182803.txt
+│   │       │   ├── minio_local_test_20260318_194812.txt
+│   │       │   ├── minio_local_test_20260318_195154.txt
+│   │       │   ├── minio_local_test_20260318_195944.txt
+│   │       │   ├── minio_local_test_20260318_203415.txt
+│   │       │   ├── minio_local_test_20260318_215430.txt
+│   │       │   ├── minio_local_test_20260318_215512.txt
+│   │       │   ├── minio_local_test_20260318_224511.txt
+│   │       │   ├── minio_local_test_20260319_123300.txt
+│   │       │   ├── minio_local_test_20260319_131146.txt
+│   │       │   ├── minio_local_test_20260319_134539.txt
+│   │       │   ├── minio_local_test_20260319_194939.txt
+│   │       │   ├── minio_local_test_20260319_200259.txt
+│   │       │   ├── minio_local_test_20260321_174651.txt
+│   │       │   ├── minio_local_test_20260321_200013.txt
+│   │       │   └── minio_local_test_20260321_201650.txt
+│   │       ├── minio_remote_test_1773850756.txt
+│   │       ├── minio_remote_test_1773850937.txt
+│   │       ├── minio_remote_test_1773852152.txt
+│   │       ├── minio_remote_test_1773853830.txt
+│   │       ├── minio_remote_test_1773854887.txt
+│   │       ├── minio_remote_test_1773859696.txt
+│   │       ├── minio_remote_test_1773859918.txt
+│   │       ├── minio_remote_test_1773860388.txt
+│   │       ├── minio_remote_test_1773862459.txt
+│   │       ├── minio_remote_test_1773867279.txt
+│   │       ├── minio_remote_test_1773867316.txt
+│   │       ├── minio_remote_test_1773870314.txt
+│   │       ├── minio_remote_test_1774119617.txt
+│   │       ├── minio_remote_test_1774120614.txt
+│   │       ├── section-3-1
+│   │       │   ├── input
+│   │       │   │   ├── dataset_ks_1000MB__tasks_1pct
+│   │       │   │   │   ├── statistics.json
+│   │       │   │   │   └── test.jsonl
+│   │       │   │   ├── dataset_ks_100MB__tasks_0p3pct
+│   │       │   │   │   ├── statistics.json
+│   │       │   │   │   └── test.jsonl
+│   │       │   │   ├── dataset_ks_100MB__tasks_3pct
+│   │       │   │   │   ├── statistics.json
+│   │       │   │   │   └── test.jsonl
+│   │       │   │   └── dataset_ks_300MB__tasks_1pct
+│   │       │   │       ├── statistics.json
+│   │       │   │       └── test.jsonl
+│   │       │   └── output
+│   │       │       ├── DPR_OK_4975f84a9d09
+│   │       │       │   ├── logs
+│   │       │       │   │   └── dpr_probe.log
+│   │       │       │   ├── reports
+│   │       │       │   │   └── dpr_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── error.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── indexed.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       └── started.json
+│   │       │       ├── DPR_OK_53ca77f93aa2
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── index-progress.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       └── started.json
+│   │       │       ├── DPR_OK_7cd9e2863880
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── index-progress.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       └── started.json
+│   │       │       ├── DPR_OK_89bce2697c3d
+│   │       │       │   ├── index
+│   │       │       │   ├── logs
+│   │       │       │   │   └── dpr_probe.log
+│   │       │       │   ├── metrics
+│   │       │       │   │   └── dpr.test.metrics.txt
+│   │       │       │   ├── predictions
+│   │       │       │   │   └── dpr.test.jsonl
+│   │       │       │   │       └── fd717882-3e3d-4c97-a67c-23f52afd7ab1
+│   │       │       │   ├── reports
+│   │       │       │   │   └── dpr_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── finished.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── indexed.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       ├── started.json
+│   │       │       │       └── uploading-artifacts.json
+│   │       │       ├── DPR_OK_908f7c180144
+│   │       │       │   ├── logs
+│   │       │       │   │   └── dpr_probe.log
+│   │       │       │   ├── reports
+│   │       │       │   │   └── dpr_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── error.json
+│   │       │       │       ├── index-progress.json
+│   │       │       │       ├── indexed.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       └── started.json
+│   │       │       ├── DPR_OK_93193c0ebff9
+│   │       │       │   ├── index
+│   │       │       │   ├── logs
+│   │       │       │   │   └── dpr_probe.log
+│   │       │       │   ├── metrics
+│   │       │       │   │   └── dpr.test.metrics.txt
+│   │       │       │   ├── predictions
+│   │       │       │   │   └── dpr.test.jsonl
+│   │       │       │   │       └── 103f4cb8-fa23-4b98-8068-4fa3a7e1c9b1
+│   │       │       │   ├── reports
+│   │       │       │   │   └── dpr_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── finished.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── indexed.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       ├── started.json
+│   │       │       │       └── uploading-artifacts.json
+│   │       │       ├── DPR_OK_b08ab7963d91
+│   │       │       │   ├── index
+│   │       │       │   ├── logs
+│   │       │       │   │   └── dpr_probe.log
+│   │       │       │   ├── metrics
+│   │       │       │   │   └── dpr.test.metrics.txt
+│   │       │       │   ├── predictions
+│   │       │       │   │   └── dpr.test.jsonl
+│   │       │       │   │       └── 94a96bf6-16a0-474e-8986-f2a3d8cfa425
+│   │       │       │   ├── reports
+│   │       │       │   │   └── dpr_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── finished.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── indexed.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       ├── started.json
+│   │       │       │       └── uploading-artifacts.json
+│   │       │       ├── DPR_OK_b967bd50f535
+│   │       │       │   ├── logs
+│   │       │       │   │   └── dpr_probe.log
+│   │       │       │   ├── reports
+│   │       │       │   │   └── dpr_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── error.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       └── started.json
+│   │       │       ├── DPR_OK_daf4f3eeec9b
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── index-progress.json
+│   │       │       │       └── started.json
+│   │       │       ├── DPR_OK_dd492205754c
+│   │       │       │   ├── logs
+│   │       │       │   │   └── dpr_probe.log
+│   │       │       │   ├── reports
+│   │       │       │   │   └── dpr_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── error.json
+│   │       │       │       └── started.json
+│   │       │       ├── DPR_OK_deec2f1b4d3e
+│   │       │       │   ├── logs
+│   │       │       │   │   └── dpr_probe.log
+│   │       │       │   ├── reports
+│   │       │       │   │   └── dpr_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── error.json
+│   │       │       │       └── started.json
+│   │       │       ├── DPR_OK_e610ba5acf20
+│   │       │       │   ├── logs
+│   │       │       │   │   └── dpr_probe.log
+│   │       │       │   ├── reports
+│   │       │       │   │   └── dpr_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── error.json
+│   │       │       │       └── started.json
+│   │       │       ├── DPR_OK_e7fa6661d604
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       └── started.json
+│   │       │       └── DPR_OK_f2d757ab5d75
+│   │       │           ├── index
+│   │       │           ├── logs
+│   │       │           │   └── dpr_probe.log
+│   │       │           ├── metrics
+│   │       │           │   └── dpr.test.metrics.txt
+│   │       │           ├── predictions
+│   │       │           │   └── dpr.test.jsonl
+│   │       │           ├── reports
+│   │       │           │   └── dpr_probe_result.json
+│   │       │           └── status
+│   │       │               ├── downloaded-inputs.json
+│   │       │               ├── finished.json
+│   │       │               ├── gpu-smoke-ok.json
+│   │       │               ├── indexed.json
+│   │       │               ├── models-loaded.json
+│   │       │               ├── predictions-written.json
+│   │       │               ├── started.json
+│   │       │               └── uploading-artifacts.json
+│   │       ├── section-3-2
+│   │       │   ├── input
+│   │       │   │   └── dataset_ks_100MB__tasks_3pct
+│   │       │   │       ├── statistics.json
+│   │       │   │       └── test.jsonl
+│   │       │   └── output
+│   │       │       ├── BART_OK_0e10edce237e
+│   │       │       │   ├── logs
+│   │       │       │   │   └── bart_probe.log
+│   │       │       │   ├── metrics
+│   │       │       │   │   ├── bart.test.downstream.metrics.txt
+│   │       │       │   │   └── bart.test.retrieval.metrics.txt
+│   │       │       │   ├── predictions
+│   │       │       │   │   └── bart.test.jsonl
+│   │       │       │   ├── reports
+│   │       │       │   │   └── bart_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── finished.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       ├── started.json
+│   │       │       │       └── uploading-artifacts.json
+│   │       │       ├── BART_OK_7b3eb3f1a9d9
+│   │       │       │   ├── logs
+│   │       │       │   │   └── bart_probe.log
+│   │       │       │   ├── metrics
+│   │       │       │   │   ├── bart.test.downstream.metrics.txt
+│   │       │       │   │   └── bart.test.retrieval.metrics.txt
+│   │       │       │   ├── predictions
+│   │       │       │   │   └── bart.test.jsonl
+│   │       │       │   ├── reports
+│   │       │       │   │   └── bart_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── finished.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       ├── started.json
+│   │       │       │       └── uploading-artifacts.json
+│   │       │       ├── BART_OK_7c57d920d18b
+│   │       │       │   ├── logs
+│   │       │       │   │   └── bart_probe.log
+│   │       │       │   ├── metrics
+│   │       │       │   │   ├── bart.test.downstream.metrics.txt
+│   │       │       │   │   └── bart.test.retrieval.metrics.txt
+│   │       │       │   ├── predictions
+│   │       │       │   │   └── bart.test.jsonl
+│   │       │       │   ├── reports
+│   │       │       │   │   └── bart_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── finished.json
+│   │       │       │       ├── gpu-smoke-ok.json
+│   │       │       │       ├── models-loaded.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       ├── started.json
+│   │       │       │       └── uploading-artifacts.json
+│   │       │       └── BART_OK_9ca79f5d732b
+│   │       │           ├── logs
+│   │       │           │   └── bart_probe.log
+│   │       │           ├── reports
+│   │       │           │   └── bart_probe_result.json
+│   │       │           └── status
+│   │       │               ├── downloaded-inputs.json
+│   │       │               ├── error.json
+│   │       │               ├── gpu-smoke-ok.json
+│   │       │               ├── models-loaded.json
+│   │       │               ├── predictions-written.json
+│   │       │               └── started.json
+│   │       ├── section-3-3
+│   │       │   ├── input
+│   │       │   │   └── dataset_ks_100MB__tasks_3pct
+│   │       │   │       ├── dev.jsonl
+│   │       │   │       │   └── 02a85633-b20a-4ef7-9ebf-3391d8d5eaf7
+│   │       │   │       ├── statistics.json
+│   │       │   │       ├── test.jsonl
+│   │       │   │       └── train.jsonl
+│   │       │   │           └── 1fdcbdf5-62d8-4d56-990a-d4188d4f460a
+│   │       │   └── output
+│   │       │       └── BART_TRAIN_OK_28552f06653e
+│   │       │           ├── datasets
+│   │       │           │   ├── dev.retrieved.jsonl
+│   │       │           │   │   └── 91dfca9e-2da1-49a8-99f8-ccc705dbcc77
+│   │       │           │   └── train.retrieved.jsonl
+│   │       │           │       └── 82b3a471-a7a7-43ad-b068-9319c1a26858
+│   │       │           ├── logs
+│   │       │           │   └── bart_train_probe.log
+│   │       │           ├── metrics
+│   │       │           │   ├── bart_train.test.downstream.metrics.txt
+│   │       │           │   └── bart_train.test.retrieval.metrics.txt
+│   │       │           ├── models
+│   │       │           ├── predictions
+│   │       │           │   └── bart_train.test.jsonl
+│   │       │           ├── reports
+│   │       │           │   └── bart_train_probe_result.json
+│   │       │           └── status
+│   │       │               ├── downloaded-inputs.json
+│   │       │               ├── finished.json
+│   │       │               ├── gpu-smoke-ok.json
+│   │       │               ├── predictions-written.json
+│   │       │               ├── retrieved-datasets-built.json
+│   │       │               ├── started.json
+│   │       │               ├── training-finished.json
+│   │       │               └── uploading-artifacts.json
+│   │       ├── section-3-4
+│   │       │   ├── input
+│   │       │   │   ├── dataset_ks_1000MB__tasks_1pct
+│   │       │   │   │   ├── passages.jsonl
+│   │       │   │   │   │   └── 32092c81-f733-4f69-8d60-4dab331052ed
+│   │       │   │   │   ├── statistics.json
+│   │       │   │   │   └── test.jsonl
+│   │       │   │   └── dataset_ks_100MB__tasks_0p3pct
+│   │       │   │       ├── passages.jsonl
+│   │       │   │       │   └── 6aa83a3c-88a1-4bc9-84e8-fccf8ca2e6bc
+│   │       │   │       ├── statistics.json
+│   │       │   │       └── test.jsonl
+│   │       │   └── output
+│   │       │       ├── BM25_OK_022a0783e246
+│   │       │       │   ├── index
+│   │       │       │   ├── logs
+│   │       │       │   │   └── bm25_probe.log
+│   │       │       │   ├── metrics
+│   │       │       │   │   └── bm25.test.metrics.txt
+│   │       │       │   ├── predictions
+│   │       │       │   │   └── bm25.test.jsonl
+│   │       │       │   ├── reports
+│   │       │       │   │   └── bm25_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── eval-finished.json
+│   │       │       │       ├── finished.json
+│   │       │       │       ├── indexed.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       ├── started.json
+│   │       │       │       └── uploading-artifacts.json
+│   │       │       ├── BM25_OK_24bde7820f73
+│   │       │       │   ├── logs
+│   │       │       │   │   └── bm25_probe.log
+│   │       │       │   └── reports
+│   │       │       │       └── bm25_probe_result.json
+│   │       │       ├── BM25_OK_32ee163e2e69
+│   │       │       │   ├── logs
+│   │       │       │   │   └── bm25_probe.log
+│   │       │       │   └── reports
+│   │       │       │       └── bm25_probe_result.json
+│   │       │       ├── BM25_OK_46505c2adf52
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       └── started.json
+│   │       │       ├── BM25_OK_556ac8ef44a9
+│   │       │       │   ├── index
+│   │       │       │   ├── logs
+│   │       │       │   │   └── bm25_probe.log
+│   │       │       │   ├── metrics
+│   │       │       │   │   └── bm25.test.metrics.txt
+│   │       │       │   ├── predictions
+│   │       │       │   │   └── bm25.test.jsonl
+│   │       │       │   ├── reports
+│   │       │       │   │   └── bm25_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── eval-finished.json
+│   │       │       │       ├── finished.json
+│   │       │       │       ├── indexed.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       ├── started.json
+│   │       │       │       └── uploading-artifacts.json
+│   │       │       ├── BM25_OK_a667b44a405c
+│   │       │       │   ├── index
+│   │       │       │   ├── logs
+│   │       │       │   │   └── bm25_probe.log
+│   │       │       │   ├── metrics
+│   │       │       │   │   └── bm25.test.metrics.txt
+│   │       │       │   ├── predictions
+│   │       │       │   │   └── bm25.test.jsonl
+│   │       │       │   ├── reports
+│   │       │       │   │   └── bm25_probe_result.json
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── eval-finished.json
+│   │       │       │       ├── finished.json
+│   │       │       │       ├── indexed.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       ├── started.json
+│   │       │       │       └── uploading-artifacts.json
+│   │       │       ├── BM25_OK_c370a1df2152
+│   │       │       │   └── status
+│   │       │       │       ├── downloaded-inputs.json
+│   │       │       │       ├── eval-finished.json
+│   │       │       │       ├── indexed.json
+│   │       │       │       ├── predictions-written.json
+│   │       │       │       └── started.json
+│   │       │       └── BM25_OK_cb6e4cbc8e1b
+│   │       │           ├── logs
+│   │       │           │   └── bm25_probe.log
+│   │       │           └── reports
+│   │       │               └── bm25_probe_result.json
+│   │       └── section_3_4
+│   │           └── bm25
+│   │               └── input
+│   │                   └── dataset_ks_1000MB__tasks_1pct
+│   │                       ├── input_manifest.json
+│   │                       ├── passages.jsonl
+│   │                       │   └── dbbfc405-f684-40c3-8996-bb30e481c296
+│   │                       ├── statistics.json
+│   │                       └── test.jsonl
+│   ├── logs
+│   ├── minio-rag.service
+│   └── minio.env
+├── notebooks
+│   ├── notebook_1
+│   │   ├── notebook_1 copy.ipynb
+│   │   ├── notebook_1.html
+│   │   ├── notebook_1.ipynb
+│   │   ├── notebook_1.pdf
+│   │   ├── notebook_sketch.txt
+│   │   ├── old
+│   │   │   ├── notebook_1.ipynb
+│   │   │   ├── notebook_1.pdf
+│   │   │   ├── notebook_1_task2 copy.ipynb
+│   │   │   ├── notebook_1_task2.ipynb
+│   │   │   ├── notebook_1_task2.pdf
+│   │   │   ├── notebook_1_task4.ipynb
+│   │   │   ├── notebook_1_task4.pdf
+│   │   │   ├── notebook_1_task4_task2_expanded.ipynb
+│   │   │   ├── notebook_1_task4_task4_updated.ipynb
+│   │   │   ├── notebook_1_task5.ipynb
+│   │   │   ├── notebook_1_task5_with_task_6.ipynb
+│   │   │   ├── notebook_1_task5_with_task_6.pdf
+│   │   │   ├── notebook_1_task5_with_task_6_analysis.pdf
+│   │   │   ├── notebook_1_task5_with_task_6_analysis_with_wnioski.ipynb
+│   │   │   └── notebook_1_task6.ipynb
+│   │   ├── task2_stats.json
+│   │   ├── task3_stats.json
+│   │   └── task4_stats.json
+│   ├── notebook_2
+│   │   ├── artifacts
+│   │   │   ├── docker_echo_cleanup.json
+│   │   │   ├── docker_echo_fetch
+│   │   │   │   └── docker_echo_result.json
+│   │   │   ├── docker_echo_files.json
+│   │   │   ├── docker_echo_instance_create.json
+│   │   │   ├── docker_echo_instance_logs_debug.txt
+│   │   │   ├── docker_echo_instance_status.json
+│   │   │   ├── docker_echo_local_test
+│   │   │   │   ├── docker_echo_result.json
+│   │   │   │   └── docker_echo_status.txt
+│   │   │   ├── docker_echo_local_validation.json
+│   │   │   ├── docker_echo_offer_search.json
+│   │   │   ├── docker_echo_publish.json
+│   │   │   ├── docker_echo_remote_validation.json
+│   │   │   ├── docker_echo_ssh_compat.json
+│   │   │   ├── minio_local_test.txt
+│   │   │   ├── minio_local_verification.json
+│   │   │   ├── minio_remote_test.env
+│   │   │   ├── minio_remote_verification.json
+│   │   │   ├── section_3_2_summary.json
+│   │   │   ├── section_3_3_1_summary.json
+│   │   │   ├── vast_cleanup.json
+│   │   │   ├── vast_echo_fetch
+│   │   │   │   └── echo_result.json
+│   │   │   ├── vast_echo_test.json
+│   │   │   ├── vast_instance_create.json
+│   │   │   ├── vast_instance_logs.txt
+│   │   │   ├── vast_instance_logs_debug.txt
+│   │   │   ├── vast_instance_status.json
+│   │   │   ├── vast_offer_search.json
+│   │   │   ├── vast_offers_raw.json
+│   │   │   ├── vast_section_3_2_config.json
+│   │   │   ├── vast_ssh_setup.json
+│   │   │   ├── vast_user_check.json
+│   │   │   └── vastai_copy_ssh_compat.json
+│   │   ├── bm25
+│   │   ├── notebook_2.html
+│   │   ├── notebook_2.ipynb
+│   │   ├── notebook_2_config.json
+│   │   ├── notebook_2_sketch.txt
+│   │   ├── old
+│   │   │   ├── another
+│   │   │   │   ├── notebook_2.ipynb
+│   │   │   │   ├── notebook_2_1.ipynb
+│   │   │   │   ├── notebook_2_2.html
+│   │   │   │   ├── notebook_2_2.ipynb
+│   │   │   │   ├── notebook_2_2.pdf
+│   │   │   │   ├── notebook_2_3.html
+│   │   │   │   └── notebook_2_3.ipynb
+│   │   │   ├── notebook_2_1.html
+│   │   │   ├── notebook_2_1.pdf
+│   │   │   ├── notebook_2_2.ipynb
+│   │   │   ├── notebook_2_2.pdf
+│   │   │   └── notebook_2_3.ipynb
+│   │   ├── scripts
+│   │   │   ├── docker_echo_build_push.sh
+│   │   │   ├── install_minio_service.sh
+│   │   │   ├── open_minio_ports_ufw.sh
+│   │   │   ├── test_minio_from_manjaro.sh
+│   │   │   └── vast_section_3_2_cli_example.sh
+│   │   └── vast
+│   ├── notebook_3
+│   │   ├── artifacts
+│   │   │   ├── bm25_fetch
+│   │   │   │   ├── BM25_OK_022a0783e246__bm25_probe_result.json
+│   │   │   │   ├── BM25_OK_556ac8ef44a9__bm25_probe_result.json
+│   │   │   │   ├── BM25_OK_a667b44a405c__bm25_probe_result.json
+│   │   │   │   └── bm25_probe_result.json
+│   │   │   ├── bm25_input_cache
+│   │   │   ├── gpu_cuda_fetch
+│   │   │   │   └── gpu_probe_result.json
+│   │   │   ├── gpu_cuda_instance_logs.txt
+│   │   │   ├── minio_fetch
+│   │   │   │   └── minio_probe_result.json
+│   │   │   ├── minio_instance_logs.txt
+│   │   │   ├── preparation_summary.json
+│   │   │   ├── section_3_1_cuda_cleanup.json
+│   │   │   ├── section_3_1_cuda_config.json
+│   │   │   ├── section_3_1_cuda_instance_create.json
+│   │   │   ├── section_3_1_cuda_instance_status.json
+│   │   │   ├── section_3_1_cuda_offer_search.json
+│   │   │   ├── section_3_1_cuda_remote_validation.json
+│   │   │   ├── section_3_1_cuda_ssh_setup.json
+│   │   │   ├── section_3_1_summary.json
+│   │   │   ├── section_3_2_minio_cleanup.json
+│   │   │   ├── section_3_2_minio_config.json
+│   │   │   ├── section_3_2_minio_image_build.json
+│   │   │   ├── section_3_2_minio_instance_create.json
+│   │   │   ├── section_3_2_minio_instance_status.json
+│   │   │   ├── section_3_2_minio_offer_search.json
+│   │   │   ├── section_3_2_minio_remote_validation.json
+│   │   │   ├── section_3_2_minio_ssh_setup.json
+│   │   │   ├── section_3_2_summary.json
+│   │   │   ├── section_3_3_requirements.lock
+│   │   │   ├── section_3_3_requirements_lock_meta.json
+│   │   │   ├── section_3_3_summary.json
+│   │   │   ├── section_3_3_venv_cleanup.json
+│   │   │   ├── section_3_3_venv_config.json
+│   │   │   ├── section_3_3_venv_image_build.json
+│   │   │   ├── section_3_3_venv_instance_create.json
+│   │   │   ├── section_3_3_venv_instance_status.json
+│   │   │   ├── section_3_3_venv_logs.txt
+│   │   │   ├── section_3_3_venv_offer_search.json
+│   │   │   ├── section_3_3_venv_remote_validation.json
+│   │   │   ├── section_3_3_venv_ssh_setup.json
+│   │   │   ├── section_3_4_bm25_cleanup.json
+│   │   │   ├── section_3_4_bm25_config.json
+│   │   │   ├── section_3_4_bm25_image_build.json
+│   │   │   ├── section_3_4_bm25_input_sync.json
+│   │   │   ├── section_3_4_bm25_instance_create.json
+│   │   │   ├── section_3_4_bm25_instance_status.json
+│   │   │   ├── section_3_4_bm25_logs.txt
+│   │   │   ├── section_3_4_bm25_offer_search.json
+│   │   │   ├── section_3_4_bm25_remote_validation.json
+│   │   │   ├── section_3_4_bm25_ssh_setup.json
+│   │   │   ├── section_3_4_summary.json
+│   │   │   └── venv_fetch
+│   │   │       └── venv_probe_result.json
+│   │   ├── bm25
+│   │   ├── notebook_3_4 copy.ipynb
+│   │   ├── notebook_3_4.html
+│   │   ├── notebook_3_4.ipynb
+│   │   ├── notebook_3_4_stable.ipynb
+│   │   ├── notebook_3_final.ipynb
+│   │   ├── old
+│   │   │   ├── n3.py
+│   │   │   ├── n33.py
+│   │   │   ├── n333.py
+│   │   │   ├── notebook_3.ipynb
+│   │   │   ├── notebook_3_1.html
+│   │   │   ├── notebook_3_1.ipynb
+│   │   │   ├── notebook_3_2.html
+│   │   │   ├── notebook_3_2.ipynb
+│   │   │   ├── notebook_3_2p.ipynb
+│   │   │   ├── notebook_3_3.html
+│   │   │   ├── notebook_3_3.ipynb
+│   │   │   └── notebook_3_3_base.ipynb
+│   │   ├── prompt.txt
+│   │   ├── prompt_2.txt
+│   │   ├── prompt_3.txt
+│   │   ├── prompt_4.txt
+│   │   ├── scripts
+│   │   │   ├── section_3_1_cuda_manual_cli.sh
+│   │   │   ├── section_3_2_minio_manual_cli.sh
+│   │   │   ├── section_3_3_venv_manual_cli.sh
+│   │   │   └── section_3_4_bm25_manual_cli.sh
+│   │   └── vast
+│   │       ├── section_3_1_cuda
+│   │       ├── section_3_2_minio
+│   │       ├── section_3_3_venv
+│   │       └── section_3_4_bm25
+│   │           └── input_manifest.json
+│   ├── notebook_4
+│   │   ├── artifacts
+│   │   │   ├── bart_fetch
+│   │   │   │   ├── BART_OK_0e10edce237e__bart_probe_result.json
+│   │   │   │   ├── BART_OK_7b3eb3f1a9d9__bart_probe_result.json
+│   │   │   │   ├── BART_OK_7c57d920d18b__bart_probe_result.json
+│   │   │   │   └── BART_OK_9ca79f5d732b__bart_probe_result.json
+│   │   │   ├── bart_input_cache
+│   │   │   ├── bart_train_fetch
+│   │   │   │   └── BART_TRAIN_OK_28552f06653e__bart_train_probe_result.json
+│   │   │   ├── bart_train_input_cache
+│   │   │   ├── dpr_fetch
+│   │   │   │   ├── DPR_OK_4975f84a9d09__dpr_probe_result.json
+│   │   │   │   ├── DPR_OK_89bce2697c3d__dpr_probe_result.json
+│   │   │   │   ├── DPR_OK_908f7c180144__dpr_probe_result.json
+│   │   │   │   ├── DPR_OK_93193c0ebff9__dpr_probe_result.json
+│   │   │   │   ├── DPR_OK_b08ab7963d91__dpr_probe_result.json
+│   │   │   │   ├── DPR_OK_b967bd50f535__dpr_probe_result.json
+│   │   │   │   ├── DPR_OK_dd492205754c__dpr_probe_result.json
+│   │   │   │   ├── DPR_OK_deec2f1b4d3e__dpr_probe_result.json
+│   │   │   │   ├── DPR_OK_e610ba5acf20__dpr_probe_result.json
+│   │   │   │   └── DPR_OK_f2d757ab5d75__dpr_probe_result.json
+│   │   │   ├── dpr_input_cache
+│   │   │   ├── preparation_summary.json
+│   │   │   ├── section_3_1_dpr_cleanup.json
+│   │   │   ├── section_3_1_dpr_config.json
+│   │   │   ├── section_3_1_dpr_docker_build.log
+│   │   │   ├── section_3_1_dpr_docker_push.log
+│   │   │   ├── section_3_1_dpr_docker_tag.log
+│   │   │   ├── section_3_1_dpr_image_build.json
+│   │   │   ├── section_3_1_dpr_input_sync.json
+│   │   │   ├── section_3_1_dpr_instance_create.json
+│   │   │   ├── section_3_1_dpr_instance_status.json
+│   │   │   ├── section_3_1_dpr_logs.txt
+│   │   │   ├── section_3_1_dpr_offer_search.json
+│   │   │   ├── section_3_1_dpr_remote_validation.json
+│   │   │   ├── section_3_1_dpr_ssh_setup.json
+│   │   │   ├── section_3_1_summary.json
+│   │   │   ├── section_3_2_bart_cleanup.json
+│   │   │   ├── section_3_2_bart_config.json
+│   │   │   ├── section_3_2_bart_docker_build.log
+│   │   │   ├── section_3_2_bart_docker_push.log
+│   │   │   ├── section_3_2_bart_docker_tag.log
+│   │   │   ├── section_3_2_bart_image_build.json
+│   │   │   ├── section_3_2_bart_input_sync.json
+│   │   │   ├── section_3_2_bart_instance_create.json
+│   │   │   ├── section_3_2_bart_instance_status.json
+│   │   │   ├── section_3_2_bart_logs.txt
+│   │   │   ├── section_3_2_bart_offer_search.json
+│   │   │   ├── section_3_2_bart_remote_validation.json
+│   │   │   ├── section_3_2_bart_ssh_setup.json
+│   │   │   ├── section_3_2_summary.json
+│   │   │   ├── section_3_3_bart_train_cleanup.json
+│   │   │   ├── section_3_3_bart_train_config.json
+│   │   │   ├── section_3_3_bart_train_docker_build.log
+│   │   │   ├── section_3_3_bart_train_docker_push.log
+│   │   │   ├── section_3_3_bart_train_docker_tag.log
+│   │   │   ├── section_3_3_bart_train_image_build.json
+│   │   │   ├── section_3_3_bart_train_input_sync.json
+│   │   │   ├── section_3_3_bart_train_instance_create.json
+│   │   │   ├── section_3_3_bart_train_instance_status.json
+│   │   │   ├── section_3_3_bart_train_logs.txt
+│   │   │   ├── section_3_3_bart_train_offer_search.json
+│   │   │   ├── section_3_3_bart_train_remote_validation.json
+│   │   │   ├── section_3_3_bart_train_ssh_setup.json
+│   │   │   ├── section_3_3_summary.json
+│   │   │   └── section_3_3_vs_3_2_comparison.json
+│   │   ├── asy.txt
+│   │   ├── bart
+│   │   ├── bart_pliki.txt
+│   │   ├── context.txt
+│   │   ├── docker
+│   │   │   ├── bart
+│   │   │   │   ├── Dockerfile
+│   │   │   │   └── bart_kilt_probe.py
+│   │   │   ├── bart_train
+│   │   │   │   ├── Dockerfile
+│   │   │   │   └── bart_train_kilt_probe.py
+│   │   │   ├── dpr
+│   │   │   │   ├── Dockerfile
+│   │   │   │   └── dpr_probe.py
+│   │   │   └── rag
+│   │   ├── dpr
+│   │   ├── notebook_4_1.html
+│   │   ├── notebook_4_1.ipynb
+│   │   ├── notebook_4_1.log
+│   │   ├── notebook_4_1_executed.html
+│   │   ├── notebook_4_1_executed.ipynb
+│   │   ├── notebook_4_1_v0.ipynb
+│   │   ├── notebook_4_2.html
+│   │   ├── notebook_4_2.ipynb
+│   │   ├── notebook_4_3.html
+│   │   ├── notebook_4_3.ipynb
+│   │   ├── notebook_4_p.ipynb
+│   │   ├── notebook_4_sketch.txt
+│   │   ├── notebook_4_z.ipynb
+│   │   ├── prmopt_2.txt
+│   │   ├── prompt.txt
+│   │   ├── prompt_3.txt
+│   │   ├── rag
+│   │   ├── scripts
+│   │   │   ├── section_3_1_dpr_manual_cli.sh
+│   │   │   ├── section_3_2_bart_manual_cli.sh
+│   │   │   └── section_3_3_bart_train_manual_cli.sh
+│   │   └── vast
+│   │       ├── section_3_1_dpr
+│   │       ├── section_3_2_bart
+│   │       └── section_3_3_bart_train
+│   ├── notebook_5
+│   │   ├── notebook_5_z.ipynb
+│   │   ├── tasks copy.txt
+│   │   └── tasks.txt
+│   └── prompt.txt
+├── requirements.txt
+├── scripts
+│   └── build_dataset_bundle.py
+├── tree.txt
+└── vast_ai
+
+509 directories, 366 files

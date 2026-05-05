@@ -1,0 +1,23 @@
+{
+  "bundle_dir": "/home/suduvis/Studia/magisterka/rag/dataset_ks_1000MB__tasks_1pct",
+  "bundle_name": "dataset_ks_1000MB__tasks_1pct",
+  "paths": {
+    "passages": "/home/suduvis/Studia/magisterka/rag/dataset_ks_1000MB__tasks_1pct/passages.jsonl",
+    "test": "/home/suduvis/Studia/magisterka/rag/dataset_ks_1000MB__tasks_1pct/test.jsonl",
+    "statistics": "/home/suduvis/Studia/magisterka/rag/dataset_ks_1000MB__tasks_1pct/statistics.json"
+  },
+  "minio": {
+    "bucket": "rag-test",
+    "input_prefix": "section_3_4/bm25/input/dataset_ks_1000MB__tasks_1pct",
+    "output_prefix": "section_3_4/bm25/output/dataset_ks_1000MB__tasks_1pct/BM25_OK_47a3fc482991",
+    "passages_key": "section_3_4/bm25/input/dataset_ks_1000MB__tasks_1pct/passages.jsonl",
+    "test_key": "section_3_4/bm25/input/dataset_ks_1000MB__tasks_1pct/test.jsonl",
+    "statistics_key": "section_3_4/bm25/input/dataset_ks_1000MB__tasks_1pct/statistics.json",
+    "manifest_key": "section_3_4/bm25/input/dataset_ks_1000MB__tasks_1pct/input_manifest.json"
+  },
+  "sizes": {
+    "passages": 1992849333,
+    "test": 20632,
+    "statistics": 3059
+  }
+}

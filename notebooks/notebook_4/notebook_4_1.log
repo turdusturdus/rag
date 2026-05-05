@@ -1,0 +1,4 @@
+[NbConvertApp] Converting notebook notebook_4_1.ipynb to notebook
+/home/suduvis/Studia/magisterka/rag/.venv/lib/python3.10/site-packages/nbformat/__init__.py:96: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  validate(nb)
+[NbConvertApp] Writing 974006 bytes to notebook_4_1_executed.ipynb

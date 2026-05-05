@@ -2,17 +2,17 @@
 from __future__ import annotations
 
 import argparse
+import bisect
 import hashlib
 import json
 import math
 import os
+import shutil
 import time
+from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-# -----------------------
-# Optional deps
-# -----------------------
 try:
     from tqdm import tqdm  # type: ignore
 except Exception:
@@ -24,15 +24,18 @@ except Exception:
     orjson = None  # type: ignore
 
 
+SPLITS = ("train", "dev", "test")
+
+
 # -----------------------
 # Utils
 # -----------------------
 def h64(seed: int, s: str) -> int:
-    # deterministyczny 64-bit hash (stabilny między uruchomieniami)
     key = str(seed).encode("utf-8")
     b = s.encode("utf-8")
     d = hashlib.blake2b(b, digest_size=8, key=key).digest()
     return int.from_bytes(d, "big", signed=False)
+
 
 def human_bytes(n: Optional[int]) -> str:
     if n is None:
@@ -45,44 +48,32 @@ def human_bytes(n: Optional[int]) -> str:
         x /= 1024.0
     return f"{x:.2f} B"
 
-def count_lines_fast(path: Path) -> int:
-    with open(path, "rb") as f:
-        return sum(1 for line in f if line.strip())
 
 def json_loads_bytes(b: bytes) -> Any:
     if orjson is not None:
         return orjson.loads(b)
     return json.loads(b.decode("utf-8", errors="replace"))
 
+
 def json_dumps_bytes(obj: Any) -> bytes:
     if orjson is not None:
         return orjson.dumps(obj) + b"\n"
     return (json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8")
 
-def ensure_symlink_or_copy(src: Path, dst: Path) -> None:
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    if dst.exists() or dst.is_symlink():
-        dst.unlink()
-    try:
-        os.symlink(os.path.abspath(src), dst)
-    except Exception:
-        # fallback: copy (może być wolne, ale działa wszędzie)
-        with open(src, "rb") as fsrc, open(dst, "wb") as fdst:
-            while True:
-                chunk = fsrc.read(8 * 1024 * 1024)
-                if not chunk:
-                    break
-                fdst.write(chunk)
+
+def pct_tag(pct: float) -> str:
+    return str(pct).rstrip("0").rstrip(".").replace(".", "p")
 
 
 # -----------------------
-# KILT helpers (gold wids)
+# KILT helpers
 # -----------------------
 def extract_gold_wids(ex: Dict[str, Any]) -> Set[str]:
     gold: Set[str] = set()
     outs = ex.get("output") or []
     if not isinstance(outs, list):
         return gold
+
     for out in outs:
         if not isinstance(out, dict):
             continue
@@ -95,196 +86,416 @@ def extract_gold_wids(ex: Dict[str, Any]) -> Set[str]:
             wid = p.get("wikipedia_id")
             if wid is None:
                 continue
-            gold.add(str(wid))
-    return gold
+            gold.add(str(wid).strip())
+
+    return {w for w in gold if w}
+
+
+def load_task_graph(split_paths: Dict[str, Path]) -> Dict[str, Any]:
+    split_total_questions: Dict[str, int] = {s: 0 for s in SPLITS}
+    split_with_gold: Dict[str, int] = {s: 0 for s in SPLITS}
+
+    # wid -> split -> qids
+    wid_to_qids: Dict[str, Dict[str, Set[str]]] = defaultdict(lambda: {s: set() for s in SPLITS})
+    qid_to_gold: Dict[str, Set[str]] = {}
+
+    for split, path in split_paths.items():
+        with open(path, "rb") as f:
+            for lineno, line in enumerate(f, 1):
+                if not line.strip():
+                    continue
+
+                split_total_questions[split] += 1
+
+                try:
+                    ex = json_loads_bytes(line)
+                except Exception as e:
+                    raise ValueError(
+                        f"Invalid JSONL in {path} at line {lineno}: {e}\n"
+                        f"Preview: {line[:500]!r}"
+                    ) from e
+
+                qid = str(ex.get("id", "")).strip()
+                if not qid:
+                    continue
+
+                gold = extract_gold_wids(ex)
+                qid_to_gold[qid] = gold
+
+                if gold:
+                    split_with_gold[split] += 1
+                    for wid in gold:
+                        wid_to_qids[wid][split].add(qid)
+
+    relevant_wids = set(wid_to_qids.keys())
+
+    return {
+        "split_total_questions": split_total_questions,
+        "split_with_gold": split_with_gold,
+        "wid_to_qids": wid_to_qids,
+        "qid_to_gold": qid_to_gold,
+        "relevant_wids": relevant_wids,
+    }
 
 
 # -----------------------
-# Selection rule (article-level) via hash threshold
-# -----------------------
-def make_wid_selector(*, seed: int, passages_in_size: int, ks_size_mb: int) -> Tuple[float, int]:
-    target_bytes = int(ks_size_mb) * 1024 * 1024
-    if passages_in_size <= 0:
-        p = 0.0
-    else:
-        p = min(1.0, target_bytes / float(passages_in_size))
-    thr = int(p * ((1 << 64) - 1))
-    return p, thr
-
-def wid_selected(wid: str, *, seed: int, threshold: int) -> bool:
-    return h64(seed, wid) <= threshold
-
-
-# -----------------------
-# Passages building
+# Passages helpers
 # -----------------------
 _WID_RE = None
+
 
 def extract_wid_fast(line: bytes) -> Optional[str]:
     global _WID_RE
     if _WID_RE is None:
         import re
         _WID_RE = re.compile(br'"wikipedia_id"\s*:\s*"([^"]+)"')
+
     m = _WID_RE.search(line)
     if not m:
         return None
-    try:
-        return m.group(1).decode("utf-8", errors="replace")
-    except Exception:
-        return None
 
-def build_passages_subset(
-    *,
-    passages_in: Path,
-    passages_out: Path,
-    seed: int,
-    threshold: int,
-) -> Dict[str, Any]:
-    passages_out.parent.mkdir(parents=True, exist_ok=True)
+    return m.group(1).decode("utf-8", errors="replace").strip()
 
-    in_size = passages_in.stat().st_size
-    n_in = 0
-    n_out = 0
-    bytes_out = 0
-    unique_wids_out = 0
-    prev_wid_in_file: Optional[str] = None
+
+def collect_article_sizes(passages_in: Path) -> Dict[str, Any]:
+    """
+    Skanuje cały psgs_w100.jsonl i liczy rozmiar każdego artykułu po wikipedia_id.
+
+    To jest celowo pełny skan, bo do poprawnej konstrukcji KS potrzebujemy:
+    - artykułów targetowych,
+    - artykułów tła,
+    - realnych rozmiarów artykułów w bajtach.
+    """
+    total_size = passages_in.stat().st_size
+    bytes_by_wid: Dict[str, int] = {}
+    passages_by_wid: Dict[str, int] = {}
+
+    n_lines = 0
+    n_lines_without_wid = 0
 
     pbar = None
     if tqdm is not None:
         pbar = tqdm(
-            total=in_size,
+            total=total_size,
             unit="B",
             unit_scale=True,
             unit_divisor=1024,
-            desc="passages subset (bytes)",
+            desc="scan passages: article sizes",
             mininterval=0.5,
         )
 
-    with open(passages_in, "rb") as fin, open(passages_out, "wb", buffering=16 * 1024 * 1024) as fout:
+    with open(passages_in, "rb") as fin:
         for line in fin:
             if pbar is not None:
                 pbar.update(len(line))
+
             if not line.strip():
                 continue
 
-            n_in += 1
+            n_lines += 1
             wid = extract_wid_fast(line)
-            if wid is None:
+            if not wid:
+                n_lines_without_wid += 1
                 continue
 
-            take = wid_selected(wid, seed=seed, threshold=threshold)
-
-            # policz unikalne artykuły *w output* bez set() (zakładamy grupowanie po wikipedia_id)
-            if wid != prev_wid_in_file:
-                prev_wid_in_file = wid
-                if take:
-                    unique_wids_out += 1
-
-            if not take:
-                continue
-
-            rec = json_loads_bytes(line)
-
-            # ujednolicenie minimalnych pól dla późniejszego indeksowania
-            title = rec.get("title") or rec.get("wikipedia_title") or ""
-            text = rec.get("text") or ""
-            if "contents" not in rec:
-                rec["contents"] = f"{title}\n{text}".strip() if title else str(text).strip()
-            if "title" not in rec:
-                rec["title"] = title
-
-            out_line = json_dumps_bytes(rec)
-            fout.write(out_line)
-            n_out += 1
-            bytes_out += len(out_line)
-
-            if pbar is not None and n_out % 200000 == 0:
-                pbar.set_postfix(out=n_out, pages=unique_wids_out)
+            bytes_by_wid[wid] = bytes_by_wid.get(wid, 0) + len(line)
+            passages_by_wid[wid] = passages_by_wid.get(wid, 0) + 1
 
     if pbar is not None:
         pbar.close()
 
     return {
-        "passages_in_lines": n_in,
-        "passages_out_lines": n_out,
-        "passages_out_bytes_written": bytes_out,
-        "passages_out_unique_wikipedia_id_est": unique_wids_out,
+        "bytes_by_wid": bytes_by_wid,
+        "passages_by_wid": passages_by_wid,
+        "passages_in_lines": n_lines,
+        "passages_in_lines_without_wid": n_lines_without_wid,
+        "article_count": len(bytes_by_wid),
     }
 
 
-# -----------------------
-# Task selection (hash-topN among answerable)
-# -----------------------
-import heapq
+def build_prefix_sizes(wids: List[str], bytes_by_wid: Dict[str, int]) -> List[int]:
+    out = [0]
+    cur = 0
+    for wid in wids:
+        cur += int(bytes_by_wid[wid])
+        out.append(cur)
+    return out
 
-def pick_answerable_qids(
+
+def select_target_order(
     *,
-    split_path: Path,
-    desired_n: int,
+    candidate_target_wids: Set[str],
+    wid_to_qids: Dict[str, Dict[str, Set[str]]],
+    split_total_questions: Dict[str, int],
+    bytes_by_wid: Dict[str, int],
     seed: int,
-    threshold: int,
-) -> Tuple[Set[str], Dict[str, Any]]:
-    # max-heap po score (trzymamy NAJMNIEJSZE hash'e)
-    heap: List[Tuple[int, str]] = []  # (-score, qid)
-    answerable = 0
-    total = 0
-    with open(split_path, "rb") as f:
-        for lineno, line in enumerate(f, 1):
+) -> List[str]:
+    """
+    Układa artykuły targetowe w deterministycznej kolejności.
+
+    Optymalizacja:
+    - preferujemy artykuły, które pokrywają pytania,
+    - normalizujemy wkład splitów, żeby train nie zdominował dev/test,
+    - preferujemy więcej pytań na bajt.
+    """
+    rows = []
+
+    for wid in candidate_target_wids:
+        b = int(bytes_by_wid.get(wid, 0))
+        if b <= 0:
+            continue
+
+        by_split = wid_to_qids.get(wid, {})
+        raw_gain = 0
+        normalized_gain = 0.0
+
+        for split in SPLITS:
+            qids = by_split.get(split, set())
+            c = len(qids)
+            raw_gain += c
+            normalized_gain += c / max(1, int(split_total_questions.get(split, 0)))
+
+        if raw_gain <= 0:
+            continue
+
+        score = normalized_gain / max(1, b)
+
+        rows.append((
+            -score,
+            -raw_gain,
+            b,
+            h64(seed, wid),
+            wid,
+        ))
+
+    rows.sort()
+    return [wid for *_rest, wid in rows]
+
+
+def select_background_order(
+    *,
+    candidate_background_wids: Set[str],
+    bytes_by_wid: Dict[str, int],
+    seed: int,
+) -> List[str]:
+    """
+    Artykuły tła wybieramy deterministycznie po hashu.
+    Nie optymalizujemy ich pod pytania, bo z definicji nie mają pytań.
+    """
+    rows = []
+    for wid in candidate_background_wids:
+        b = int(bytes_by_wid.get(wid, 0))
+        if b <= 0:
+            continue
+        rows.append((h64(seed, wid), wid))
+
+    rows.sort()
+    return [wid for _h, wid in rows]
+
+
+def choose_bundle_composition(
+    *,
+    target_order: List[str],
+    background_order: List[str],
+    bytes_by_wid: Dict[str, int],
+    budget_bytes: int,
+    target_article_ratio_pct: float,
+    ratio_tolerance_pct: float,
+    size_tolerance_bytes: int,
+) -> Dict[str, Any]:
+    """
+    Wybiera liczby:
+    - T = liczba target_articles,
+    - B = liczba background_articles,
+
+    tak aby:
+    - T / (T + B) ~= target_article_ratio_pct,
+    - rozmiar artykułów <= budget_bytes,
+    - rozmiar był możliwie blisko budget_bytes.
+    """
+    if target_article_ratio_pct <= 0 or target_article_ratio_pct >= 100:
+        raise ValueError("target_article_ratio_pct musi być w zakresie (0, 100).")
+
+    low = max(0.000001, target_article_ratio_pct - ratio_tolerance_pct)
+    high = min(99.999999, target_article_ratio_pct + ratio_tolerance_pct)
+
+    target_prefix = build_prefix_sizes(target_order, bytes_by_wid)
+    background_prefix = build_prefix_sizes(background_order, bytes_by_wid)
+
+    best = None
+
+    for t in range(1, len(target_order) + 1):
+        target_bytes = target_prefix[t]
+        if target_bytes > budget_bytes:
+            break
+
+        # ratio = 100 * T / (T + B)
+        # ratio >= low  => B <= T * (100 / low - 1)
+        # ratio <= high => B >= T * (100 / high - 1)
+        b_min_ratio = int(math.ceil(t * (100.0 / high - 1.0)))
+        b_max_ratio = int(math.floor(t * (100.0 / low - 1.0)))
+
+        b_min_ratio = max(0, b_min_ratio)
+        b_max_ratio = min(len(background_order), b_max_ratio)
+
+        if b_min_ratio > b_max_ratio:
+            continue
+
+        remaining = budget_bytes - target_bytes
+
+        # największa liczba background articles, która mieści się w pozostałym budżecie
+        b_max_size = bisect.bisect_right(background_prefix, remaining) - 1
+        b_max_size = max(0, min(b_max_size, len(background_order)))
+
+        b = min(b_max_ratio, b_max_size)
+
+        if b < b_min_ratio:
+            continue
+
+        total_bytes = target_bytes + background_prefix[b]
+        total_articles = t + b
+        ratio = 100.0 * t / total_articles if total_articles else 0.0
+        missing = budget_bytes - total_bytes
+
+        if missing < 0:
+            continue
+
+        candidate = {
+            "target_articles": t,
+            "background_articles": b,
+            "total_articles": total_articles,
+            "target_article_ratio_pct": ratio,
+            "target_bytes": target_bytes,
+            "background_bytes": background_prefix[b],
+            "total_bytes": total_bytes,
+            "missing_to_budget_bytes": missing,
+        }
+
+        # wybierz najbliżej budżetu, potem z większą liczbą targetów
+        key = (missing, -t, -total_articles)
+        if best is None or key < best["_key"]:
+            candidate["_key"] = key
+            best = candidate
+
+    if best is None:
+        raise SystemExit(
+            "[ERROR] Nie da się dobrać KS dla zadanej proporcji target/background.\n"
+            f"  budget={human_bytes(budget_bytes)}\n"
+            f"  target_article_ratio_pct={target_article_ratio_pct}\n"
+            f"  ratio_tolerance_pct={ratio_tolerance_pct}\n"
+            f"  target_candidates={len(target_order)}\n"
+            f"  background_candidates={len(background_order)}\n"
+        )
+
+    if best["missing_to_budget_bytes"] > size_tolerance_bytes:
+        raise SystemExit(
+            "[ERROR] Udało się dobrać proporcję artykułów, ale KS jest za daleko od zadanego rozmiaru.\n"
+            f"  target={human_bytes(budget_bytes)}\n"
+            f"  achieved={human_bytes(best['total_bytes'])}\n"
+            f"  missing={human_bytes(best['missing_to_budget_bytes'])}\n"
+            f"  allowed_missing={human_bytes(size_tolerance_bytes)}\n"
+            "  Rozwiązanie: zwiększ size_tolerance_mb albo zmień ks_size_mb / perc_of_tasks."
+        )
+
+    best.pop("_key", None)
+    return best
+
+
+def write_passages_subset(
+    *,
+    passages_in: Path,
+    passages_out: Path,
+    selected_target_wids: Set[str],
+    selected_background_wids: Set[str],
+) -> Dict[str, Any]:
+    selected_all_wids = selected_target_wids | selected_background_wids
+
+    passages_out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = passages_out.with_suffix(passages_out.suffix + ".tmp")
+
+    total_size = passages_in.stat().st_size
+
+    in_lines = 0
+    out_lines = 0
+    out_bytes = 0
+
+    seen_target: Set[str] = set()
+    seen_background: Set[str] = set()
+
+    pbar = None
+    if tqdm is not None:
+        pbar = tqdm(
+            total=total_size,
+            unit="B",
+            unit_scale=True,
+            unit_divisor=1024,
+            desc="write passages subset",
+            mininterval=0.5,
+        )
+
+    with open(passages_in, "rb") as fin, open(tmp, "wb", buffering=16 * 1024 * 1024) as fout:
+        for line in fin:
+            if pbar is not None:
+                pbar.update(len(line))
+
             if not line.strip():
                 continue
-            total += 1
-            try:
-                ex = json_loads_bytes(line)
-            except Exception as e:
-                raise ValueError(
-                    f"Invalid JSONL in {split_path} at line {lineno}: {e}\n"
-                    f"Preview: {line[:500]!r}"
-                ) from e
 
-            qid = str(ex.get("id", "")).strip()
-            if not qid:
+            in_lines += 1
+            wid = extract_wid_fast(line)
+            if not wid or wid not in selected_all_wids:
                 continue
 
-            gold = extract_gold_wids(ex)
-            if not gold:
-                continue
+            fout.write(line)
+            out_lines += 1
+            out_bytes += len(line)
 
-            ok = any(wid_selected(w, seed=seed, threshold=threshold) for w in gold)
-            if not ok:
-                continue
+            if wid in selected_target_wids:
+                seen_target.add(wid)
+            elif wid in selected_background_wids:
+                seen_background.add(wid)
 
-            answerable += 1
-            score = h64(seed, qid)
-            item = (-score, qid)
-            if len(heap) < desired_n:
-                heapq.heappush(heap, item)
-            else:
-                # heap[0] ma najmniejsze (-score) => największy score (najgorszy)
-                if item > heap[0]:
-                    heapq.heapreplace(heap, item)
+    if pbar is not None:
+        pbar.close()
 
-    selected = {qid for (_neg, qid) in heap}
-    info = {
-        "split_path": str(split_path),
-        "total_questions_in_file": total,
-        "answerable_questions": answerable,
-        "desired_selected": desired_n,
-        "selected": len(selected),
+    tmp.replace(passages_out)
+
+    return {
+        "passages_in_lines": in_lines,
+        "passages_out_lines": out_lines,
+        "passages_out_bytes_written": out_bytes,
+        "target_articles_written": len(seen_target),
+        "background_articles_written": len(seen_background),
+        "unique_articles_written": len(seen_target | seen_background),
     }
-    return selected, info
 
-def write_selected_split(
+
+def write_answerable_split(
     *,
     in_path: Path,
     out_path: Path,
-    selected_qids: Set[str],
-) -> int:
+    selected_ks_wids: Set[str],
+) -> Dict[str, Any]:
+    """
+    Zapisuje tylko pytania, które mają co najmniej jeden gold wikipedia_id w KS.
+    """
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_suffix(out_path.suffix + ".tmp")
+
+    total = 0
     written = 0
-    with open(in_path, "rb") as fin, open(out_path, "wb", buffering=8 * 1024 * 1024) as fout:
+    skipped_no_gold = 0
+    skipped_not_answerable_in_ks = 0
+
+    used_gold_wids: Set[str] = set()
+
+    with open(in_path, "rb") as fin, open(tmp, "wb", buffering=8 * 1024 * 1024) as fout:
         for lineno, line in enumerate(fin, 1):
             if not line.strip():
                 continue
+
+            total += 1
+
             try:
                 ex = json_loads_bytes(line)
             except Exception as e:
@@ -293,36 +504,63 @@ def write_selected_split(
                     f"Preview: {line[:500]!r}"
                 ) from e
 
-            qid = str(ex.get("id", "")).strip()
-            if qid and qid in selected_qids:
-                fout.write(json_dumps_bytes(ex))
-                written += 1
-    return written
+            gold = extract_gold_wids(ex)
+            if not gold:
+                skipped_no_gold += 1
+                continue
 
-def validate_coverage(split_out: Path, *, seed: int, threshold: int) -> Dict[str, Any]:
+            hit = gold & selected_ks_wids
+            if not hit:
+                skipped_not_answerable_in_ks += 1
+                continue
+
+            used_gold_wids.update(hit)
+            fout.write(json_dumps_bytes(ex))
+            written += 1
+
+    tmp.replace(out_path)
+
+    return {
+        "input_questions": total,
+        "written_questions": written,
+        "skipped_no_gold": skipped_no_gold,
+        "skipped_not_answerable_in_ks": skipped_not_answerable_in_ks,
+        "used_gold_wikipedia_id_count": len(used_gold_wids),
+        "used_gold_wikipedia_ids": sorted(used_gold_wids),
+    }
+
+
+def validate_split_coverage(
+    *,
+    split_path: Path,
+    selected_ks_wids: Set[str],
+) -> Dict[str, Any]:
     n = 0
-    n_ok = 0
-    with open(split_out, "rb") as f:
+    ok = 0
+
+    with open(split_path, "rb") as f:
         for lineno, line in enumerate(f, 1):
             if not line.strip():
                 continue
+
             n += 1
+
             try:
                 ex = json_loads_bytes(line)
             except Exception as e:
                 raise ValueError(
-                    f"Invalid JSONL in {split_out} at line {lineno}: {e}\n"
+                    f"Invalid JSONL in {split_path} at line {lineno}: {e}\n"
                     f"Preview: {line[:500]!r}"
                 ) from e
 
             gold = extract_gold_wids(ex)
-            ok = any(wid_selected(w, seed=seed, threshold=threshold) for w in gold) if gold else False
-            if ok:
-                n_ok += 1
+            if gold & selected_ks_wids:
+                ok += 1
+
     return {
         "questions": n,
-        "questions_with_any_gold_in_ks": n_ok,
-        "coverage_pct": (100.0 * n_ok / n) if n else 0.0,
+        "questions_with_any_gold_in_ks": ok,
+        "coverage_pct": 100.0 * ok / n if n else 0.0,
     }
 
 
@@ -331,18 +569,23 @@ def validate_coverage(split_out: Path, *, seed: int, threshold: int) -> Dict[str
 # -----------------------
 def main() -> None:
     ap = argparse.ArgumentParser()
+
     ap.add_argument("--passages_in", required=True, help="np. data/psgs_w100.jsonl")
     ap.add_argument("--train", required=True)
     ap.add_argument("--dev", required=True)
     ap.add_argument("--test", required=True)
 
     ap.add_argument("--ks_size_mb", type=int, required=True)
-    ap.add_argument("--perc_of_tasks", type=float, default=3.0)
-    ap.add_argument("--seed", type=int, default=42)
 
-    ap.add_argument("--out_dir", default="", help="Jeśli puste: nazwa wg schematu dataset_ks_<MB>MB__tasks_<pct>pct/")
-    ap.add_argument("--reuse_passages_from", default="", help="(opcjonalnie) podaj istniejące passages.jsonl i zrób link zamiast budować od zera")
-    ap.add_argument("--skip_passages", action="store_true", help="Nie twórz passages.jsonl (wymaga --reuse_passages_from albo istniejącego pliku w out_dir)")
+    # Zostawiamy starą nazwę argumentu, żeby katalog dalej nazywał się tasks_3pct,
+    # ale semantycznie jest to target_article_ratio_pct.
+    ap.add_argument("--perc_of_tasks", type=float, default=3.0)
+
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--out_dir", default="")
+
+    ap.add_argument("--ratio_tolerance_pct", type=float, default=0.25)
+    ap.add_argument("--size_tolerance_mb", type=float, default=2.0)
 
     args = ap.parse_args()
 
@@ -353,15 +596,20 @@ def main() -> None:
 
     if not passages_in.is_file():
         raise SystemExit(f"[ERROR] passages_in not found: {passages_in}")
+
     for p in [train_path, dev_path, test_path]:
         if not p.is_file():
             raise SystemExit(f"[ERROR] task split not found: {p}")
 
-    pct_tag = str(args.perc_of_tasks).rstrip("0").rstrip(".").replace(".", "p")
-    if not args.out_dir:
-        out_dir = Path(f"dataset_ks_{args.ks_size_mb}MB__tasks_{pct_tag}pct")
-    else:
+    target_article_ratio_pct = float(args.perc_of_tasks)
+    budget_bytes = int(args.ks_size_mb) * 1024 * 1024
+    size_tolerance_bytes = int(float(args.size_tolerance_mb) * 1024 * 1024)
+
+    if args.out_dir:
         out_dir = Path(args.out_dir)
+    else:
+        out_dir = Path(f"dataset_ks_{args.ks_size_mb}MB__tasks_{pct_tag(target_article_ratio_pct)}pct")
+
     out_dir.mkdir(parents=True, exist_ok=True)
 
     passages_out = out_dir / "passages.jsonl"
@@ -370,88 +618,150 @@ def main() -> None:
     out_test = out_dir / "test.jsonl"
     out_stats = out_dir / "statistics.json"
 
-    # selection rule derived from input size
-    in_size = passages_in.stat().st_size
-    p, thr = make_wid_selector(seed=args.seed, passages_in_size=in_size, ks_size_mb=args.ks_size_mb)
+    split_paths = {
+        "train": train_path,
+        "dev": dev_path,
+        "test": test_path,
+    }
 
-    # 1) passages
-    passages_meta: Dict[str, Any] = {}
-    reused = False
-    if args.reuse_passages_from:
-        src = Path(args.reuse_passages_from)
-        if not src.is_file():
-            raise SystemExit(f"[ERROR] reuse_passages_from not found: {src}")
-        ensure_symlink_or_copy(src, passages_out)
-        reused = True
-    elif args.skip_passages:
-        if not passages_out.is_file():
-            raise SystemExit("[ERROR] --skip_passages set but passages.jsonl does not exist (provide --reuse_passages_from or create it first).")
-        reused = True
+    print("[info] loading task graph ...")
+    graph = load_task_graph(split_paths)
 
-    if not reused:
-        passages_meta = build_passages_subset(
-            passages_in=passages_in,
-            passages_out=passages_out,
-            seed=args.seed,
-            threshold=thr,
+    print("[info] scanning passages/article sizes ...")
+    article_scan = collect_article_sizes(passages_in)
+
+    bytes_by_wid: Dict[str, int] = article_scan["bytes_by_wid"]
+    all_wids = set(bytes_by_wid.keys())
+
+    relevant_wids = set(graph["relevant_wids"])
+    candidate_target_wids = relevant_wids & all_wids
+
+    # background = wyłącznie artykuły bez pytań
+    candidate_background_wids = all_wids - relevant_wids
+
+    if not candidate_target_wids:
+        raise SystemExit("[ERROR] Brak artykułów targetowych w passages_in.")
+
+    if not candidate_background_wids:
+        raise SystemExit("[ERROR] Brak artykułów tła. Nie da się zbudować proporcji target/background.")
+
+    print("[info] selecting target/background article order ...")
+    target_order = select_target_order(
+        candidate_target_wids=candidate_target_wids,
+        wid_to_qids=graph["wid_to_qids"],
+        split_total_questions=graph["split_total_questions"],
+        bytes_by_wid=bytes_by_wid,
+        seed=args.seed,
+    )
+
+    background_order = select_background_order(
+        candidate_background_wids=candidate_background_wids,
+        bytes_by_wid=bytes_by_wid,
+        seed=args.seed,
+    )
+
+    if not target_order:
+        raise SystemExit("[ERROR] Nie udało się ułożyć żadnych target_articles.")
+
+    print("[info] choosing bundle composition ...")
+    composition = choose_bundle_composition(
+        target_order=target_order,
+        background_order=background_order,
+        bytes_by_wid=bytes_by_wid,
+        budget_bytes=budget_bytes,
+        target_article_ratio_pct=target_article_ratio_pct,
+        ratio_tolerance_pct=float(args.ratio_tolerance_pct),
+        size_tolerance_bytes=size_tolerance_bytes,
+    )
+
+    t = int(composition["target_articles"])
+    b = int(composition["background_articles"])
+
+    selected_target_wids = set(target_order[:t])
+    selected_background_wids = set(background_order[:b])
+    selected_ks_wids = selected_target_wids | selected_background_wids
+
+    print("[info] selected composition:")
+    print("  target articles    :", t)
+    print("  background articles:", b)
+    print("  all articles       :", t + b)
+    print("  target ratio       :", f"{composition['target_article_ratio_pct']:.4f}%")
+    print("  estimated size     :", human_bytes(composition["total_bytes"]))
+    print("  target size        :", human_bytes(composition["target_bytes"]))
+    print("  background size    :", human_bytes(composition["background_bytes"]))
+
+    print("[info] writing passages.jsonl ...")
+    passages_meta = write_passages_subset(
+        passages_in=passages_in,
+        passages_out=passages_out,
+        selected_target_wids=selected_target_wids,
+        selected_background_wids=selected_background_wids,
+    )
+
+    print("[info] writing answerable train/dev/test ...")
+    train_meta = write_answerable_split(
+        in_path=train_path,
+        out_path=out_train,
+        selected_ks_wids=selected_ks_wids,
+    )
+    dev_meta = write_answerable_split(
+        in_path=dev_path,
+        out_path=out_dev,
+        selected_ks_wids=selected_ks_wids,
+    )
+    test_meta = write_answerable_split(
+        in_path=test_path,
+        out_path=out_test,
+        selected_ks_wids=selected_ks_wids,
+    )
+
+    cov_train = validate_split_coverage(split_path=out_train, selected_ks_wids=selected_ks_wids)
+    cov_dev = validate_split_coverage(split_path=out_dev, selected_ks_wids=selected_ks_wids)
+    cov_test = validate_split_coverage(split_path=out_test, selected_ks_wids=selected_ks_wids)
+
+    actual_size = passages_out.stat().st_size
+    actual_ratio = (
+        100.0 * passages_meta["target_articles_written"] / passages_meta["unique_articles_written"]
+        if passages_meta["unique_articles_written"]
+        else 0.0
+    )
+
+    all_written_questions_have_gold_in_ks = (
+        cov_train["questions"] == cov_train["questions_with_any_gold_in_ks"]
+        and cov_dev["questions"] == cov_dev["questions_with_any_gold_in_ks"]
+        and cov_test["questions"] == cov_test["questions_with_any_gold_in_ks"]
+    )
+
+    ratio_ok = abs(actual_ratio - target_article_ratio_pct) <= float(args.ratio_tolerance_pct)
+    size_ok = abs(budget_bytes - actual_size) <= size_tolerance_bytes
+
+    if not all_written_questions_have_gold_in_ks:
+        raise SystemExit("[ERROR] Walidacja nie przeszła: w splitach są pytania bez gold wikipedia_id w KS.")
+
+    if not ratio_ok:
+        raise SystemExit(
+            "[ERROR] Walidacja nie przeszła: realna proporcja target_articles poza tolerancją.\n"
+            f"  expected={target_article_ratio_pct:.4f}% +/- {args.ratio_tolerance_pct:.4f}%\n"
+            f"  actual={actual_ratio:.4f}%"
         )
-    else:
-        passages_meta = {
-            "passages_out_lines": None,
-            "passages_out_unique_wikipedia_id_est": None,
-        }
 
-    # 2) tasks selection sizes (proporcje splitów przez selekcję per-split)
-    n_train = count_lines_fast(train_path)
-    n_dev = count_lines_fast(dev_path)
-    n_test = count_lines_fast(test_path)
+    if not size_ok:
+        raise SystemExit(
+            "[ERROR] Walidacja nie przeszła: realny rozmiar KS poza tolerancją.\n"
+            f"  expected={human_bytes(budget_bytes)} +/- {human_bytes(size_tolerance_bytes)}\n"
+            f"  actual={human_bytes(actual_size)}"
+        )
 
-    def want(n: int) -> int:
-        return max(1, int(math.ceil(n * (args.perc_of_tasks / 100.0))))
-
-    want_train = want(n_train)
-    want_dev = want(n_dev)
-    want_test = want(n_test)
-
-    # 3) pick qids
-    sel_train, info_train = pick_answerable_qids(split_path=train_path, desired_n=want_train, seed=args.seed, threshold=thr)
-    sel_dev, info_dev = pick_answerable_qids(split_path=dev_path, desired_n=want_dev, seed=args.seed, threshold=thr)
-    sel_test, info_test = pick_answerable_qids(split_path=test_path, desired_n=want_test, seed=args.seed, threshold=thr)
-
-    # errors if insufficient answerable
-    errors = []
-    for name, info in [("train", info_train), ("dev", info_dev), ("test", info_test)]:
-        if info["selected"] < info["desired_selected"]:
-            errors.append(f" - {name}: need={info['desired_selected']} answerable={info['answerable_questions']} selected={info['selected']}")
-    if errors:
-        msg = ["[ERROR] Nie da się spełnić perc_of_tasks dla podanego KS (za mało pytań z gold w KS):"] + errors
-        raise SystemExit("\n".join(msg))
-
-    # 4) write split files
-    w_train = write_selected_split(in_path=train_path, out_path=out_train, selected_qids=sel_train)
-    w_dev = write_selected_split(in_path=dev_path, out_path=out_dev, selected_qids=sel_dev)
-    w_test = write_selected_split(in_path=test_path, out_path=out_test, selected_qids=sel_test)
-
-    # 5) coverage validation
-    cov_train = validate_coverage(out_train, seed=args.seed, threshold=thr)
-    cov_dev = validate_coverage(out_dev, seed=args.seed, threshold=thr)
-    cov_test = validate_coverage(out_test, seed=args.seed, threshold=thr)
-
-    # 6) stats
     stats = {
         "created_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "out_dir": str(out_dir.resolve()),
         "params": {
             "ks_size_mb": int(args.ks_size_mb),
             "perc_of_tasks": float(args.perc_of_tasks),
+            "perc_of_tasks_semantics": "percentage_of_articles_in_KS_that_are_target_articles_with_questions",
             "seed": int(args.seed),
-        },
-        "selection": {
-            "method": "hash_threshold_on_wikipedia_id",
-            "passages_in_size_bytes": int(in_size),
-            "target_passages_bytes_est": int(args.ks_size_mb) * 1024 * 1024,
-            "p_expected": float(p),
-            "threshold_u64": int(thr),
+            "ratio_tolerance_pct": float(args.ratio_tolerance_pct),
+            "size_tolerance_mb": float(args.size_tolerance_mb),
         },
         "paths": {
             "passages_in": str(passages_in.resolve()),
@@ -464,24 +774,54 @@ def main() -> None:
             "test_out": str(out_test.resolve()),
             "statistics_json": str(out_stats.resolve()),
         },
+        "article_scan": {
+            "passages_in_size_bytes": int(passages_in.stat().st_size),
+            "passages_in_lines": int(article_scan["passages_in_lines"]),
+            "passages_in_lines_without_wid": int(article_scan["passages_in_lines_without_wid"]),
+            "all_articles_in_passages": int(article_scan["article_count"]),
+            "candidate_target_articles": int(len(candidate_target_wids)),
+            "candidate_background_articles": int(len(candidate_background_wids)),
+        },
+        "selection": {
+            "method": "target_article_ratio_with_background_fill",
+            "target_passages_bytes_est": int(budget_bytes),
+            "selected_target_articles": int(t),
+            "selected_background_articles": int(b),
+            "selected_total_articles": int(t + b),
+            "target_article_ratio_pct_est": float(composition["target_article_ratio_pct"]),
+            "target_article_ratio_pct_actual": float(actual_ratio),
+            "estimated_total_bytes": int(composition["total_bytes"]),
+            "actual_passages_bytes": int(actual_size),
+            "missing_to_budget_bytes_est": int(composition["missing_to_budget_bytes"]),
+        },
         "passages": {
-            "reused": bool(reused),
-            "file_size_bytes": int(passages_out.stat().st_size) if passages_out.exists() else None,
+            "file_size_bytes": int(actual_size),
             **passages_meta,
         },
         "tasks": {
-            "total_in": {"train": n_train, "dev": n_dev, "test": n_test},
-            "desired_selected": {"train": want_train, "dev": want_dev, "test": want_test},
-            "selected_written": {"train": w_train, "dev": w_dev, "test": w_test},
-            "answerable_scan": {"train": info_train, "dev": info_dev, "test": info_test},
-            "coverage_in_selected": {"train": cov_train, "dev": cov_dev, "test": cov_test},
+            "total_in": graph["split_total_questions"],
+            "questions_with_any_gold_in_input": graph["split_with_gold"],
+            "selected_written": {
+                "train": int(train_meta["written_questions"]),
+                "dev": int(dev_meta["written_questions"]),
+                "test": int(test_meta["written_questions"]),
+            },
+            "split_write_details": {
+                "train": {k: v for k, v in train_meta.items() if k != "used_gold_wikipedia_ids"},
+                "dev": {k: v for k, v in dev_meta.items() if k != "used_gold_wikipedia_ids"},
+                "test": {k: v for k, v in test_meta.items() if k != "used_gold_wikipedia_ids"},
+            },
+            "coverage_in_selected": {
+                "train": cov_train,
+                "dev": cov_dev,
+                "test": cov_test,
+            },
         },
         "sanity_checks": {
-            "all_selected_questions_have_any_gold_in_ks": bool(
-                cov_train["questions"] == cov_train["questions_with_any_gold_in_ks"]
-                and cov_dev["questions"] == cov_dev["questions_with_any_gold_in_ks"]
-                and cov_test["questions"] == cov_test["questions_with_any_gold_in_ks"]
-            )
+            "passages_size_ok": bool(size_ok),
+            "target_article_ratio_ok": bool(ratio_ok),
+            "all_selected_questions_have_any_gold_in_ks": bool(all_written_questions_have_gold_in_ks),
+            "no_unanswerable_questions_written": bool(all_written_questions_have_gold_in_ks),
         },
     }
 
@@ -489,10 +829,12 @@ def main() -> None:
     tmp.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(out_stats)
 
-    print("[ok] bundle created:", out_dir)
-    print(" passages:", passages_out, "|", human_bytes(passages_out.stat().st_size) if passages_out.exists() else "n/a", "| reused=", reused)
-    print(" tasks   :", f"train={w_train} dev={w_dev} test={w_test} (perc={args.perc_of_tasks}%)")
+    print("\n[ok] bundle created:", out_dir)
+    print(" passages:", passages_out, "|", human_bytes(actual_size))
+    print(" articles:", f"target={t}", f"background={b}", f"ratio={actual_ratio:.4f}%")
+    print(" tasks   :", stats["tasks"]["selected_written"])
     print(" stats   :", out_stats)
+
 
 if __name__ == "__main__":
     main()
