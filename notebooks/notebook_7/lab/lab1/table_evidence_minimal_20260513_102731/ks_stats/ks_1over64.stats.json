@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "ratio": 64,
+  "ks_input": "data/kilt_knowledgesource.dpr_fields.jsonl",
+  "total_pages_counted": 5903530,
+  "target_pages": 92243,
+  "gold_unique_required": 1225,
+  "gold_found_in_ks": 1225,
+  "need_extra": 91018,
+  "selected_pages_total": 92243,
+  "written_pages_jsonl": 92243,
+  "paths": {
+    "selected_wids": "data/ks/nq_seed42/ks_1over64/selected_wids.txt",
+    "wiki_pages_jsonl": "data/ks/nq_seed42/ks_1over64/wiki_pages.jsonl"
+  }
+}

@@ -1,0 +1,7 @@
+ratio	method	split	precision@1	file
+1/64	BM25	train	0.7044088176352705	metrics/ks_1over64_bm25_train.metrics.txt
+1/64	DPR	train	0.9448897795591182	metrics/ks_1over64_dpr_train.metrics.txt
+1/512	BM25	train	0.864	metrics/ks_1over512_bm25_train.metrics.txt
+1/512	DPR	train	0.992	metrics/ks_1over512_dpr_train.metrics.txt
+1/4096	BM25	train	0.8125	metrics/ks_1over4096_bm25_train.metrics.txt
+1/4096	DPR	train	1.0	metrics/ks_1over4096_dpr_train.metrics.txt

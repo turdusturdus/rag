@@ -1,0 +1,2200 @@
+{
+  "test": "rag6-h1-epochs-experiments",
+  "ok": true,
+  "token": "RAG6H1_OK_dfa3bd2d0f2c",
+  "bundle_name": "dataset_ks_100MB__tasks_3pct",
+  "instance_label": "rag-notebook-6-h1-epochs",
+  "container_image": "turdusturdus/rag6-h1-train:h1-dfa3bd2d0f2c",
+  "created_at": "2026-05-07T10:53:08Z",
+  "hostname": "03cd2dc83848",
+  "vast_instance_id": "",
+  "vast_offer_documentation_only": {
+    "id": 35530008,
+    "machine_id": 83010,
+    "market_type": "ondemand",
+    "gpu_name": "RTX 5090",
+    "num_gpus": 1,
+    "gpu_ram": 32607,
+    "dph_total": 0.6634074074074074,
+    "dlperf_per_dphtotal": 299.4102239849553,
+    "inet_up": 2978.8,
+    "inet_down": 3919.4,
+    "inet_down_cost_per_gb": 0.0026041666666666665,
+    "cuda_max_good": 13.0,
+    "direct_port_count": 124,
+    "country": null,
+    "country_code": null,
+    "continent": null,
+    "europe_allowed": true,
+    "europe_reject_reason": null,
+    "user_filter_allowed": true,
+    "user_filter_reject_reason": null
+  },
+  "training_mode": "continuous_single_run_with_epoch_checkpoints",
+  "checkpoint_epochs": [
+    1,
+    2,
+    3,
+    5,
+    8
+  ],
+  "rag_labels_padding_policy": "pad_token_id_not_minus_100",
+  "financial_cost_policy": {
+    "vast_offer_fields_are_documentation_only": true,
+    "not_used_for_stabilization": [
+      "dph_total",
+      "dlperf_per_dphtotal",
+      "inet_down_cost",
+      "real_gpu_rental_cost"
+    ]
+  },
+  "gpu": {
+    "cuda_available": true,
+    "device": "cuda",
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 5090",
+    "torch_version": "2.7.0+cu128",
+    "torch_cuda_version": "12.8",
+    "smoke_test": {
+      "ok": true,
+      "value": 1.099158763885498
+    }
+  },
+  "fixed_nonparametric_memory": {
+    "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz",
+    "faiss_index_fixed": true,
+    "document_embeddings_fixed": true,
+    "dpr_context_encoder_representations_fixed": true,
+    "dpr_context_encoder_trained_in_h1": false
+  },
+  "dataset": {
+    "train": {
+      "source_path": "/workspace/rag6_h1_job/input/train.jsonl",
+      "output_path": "/workspace/rag6_h1_job/dataset/train.rag_sequence.jsonl",
+      "split_name": "train",
+      "source_rows": 2432,
+      "written": 2432,
+      "skipped_no_answer_or_invalid": 0,
+      "max_samples": 0,
+      "preview": [
+        {
+          "id": "5459588345445146692",
+          "question": "who has the most followers on instagram in the world",
+          "target": "Instagram",
+          "answers": [
+            "Instagram"
+          ]
+        },
+        {
+          "id": "-3004924164988825720",
+          "question": "who's doing the halftime show in 2018",
+          "target": "Justin Timberlake",
+          "answers": [
+            "Justin Timberlake"
+          ]
+        },
+        {
+          "id": "7933393583242822413",
+          "question": "when did the nba institute the 3 point shot",
+          "target": "1979 -- 80 season",
+          "answers": [
+            "1979 -- 80 season"
+          ]
+        }
+      ]
+    },
+    "eval": {
+      "source_path": "/workspace/rag6_h1_job/input/dev.jsonl",
+      "output_path": "/workspace/rag6_h1_job/dataset/dev.rag_sequence.jsonl",
+      "split_name": "dev",
+      "source_rows": 669,
+      "written": 669,
+      "skipped_no_answer_or_invalid": 0,
+      "max_samples": 0,
+      "preview": [
+        {
+          "id": "-143054837169120955",
+          "question": "where are the giant redwoods located in california",
+          "target": "Humboldt County",
+          "answers": [
+            "Humboldt County",
+            "the coast of northern California",
+            "from the northern California coast north to the southern Oregon Coast",
+            "Del Norte County"
+          ]
+        },
+        {
+          "id": "4892429640540595424",
+          "question": "who has made the most premier league appearances",
+          "target": "Gareth Barry",
+          "answers": [
+            "Gareth Barry"
+          ]
+        },
+        {
+          "id": "5533906981191706877",
+          "question": "who was the first chief minister of west bengal",
+          "target": "Prafulla Chandra Ghosh",
+          "answers": [
+            "Prafulla Chandra Ghosh",
+            "Prafulla Chandra Ghosh of the Indian National Congress"
+          ]
+        }
+      ]
+    },
+    "eval_split": "dev"
+  },
+  "retriever": {
+    "loaded_ok": true,
+    "hf_dataset_dir": "/workspace/rag6_h1_job/retriever/rag_retriever_artifacts/hf_dataset",
+    "faiss_index_path": "/workspace/rag6_h1_job/retriever/rag_retriever_artifacts/hf_passages.faiss",
+    "dataset_num_rows": 148102,
+    "faiss_ntotal": 148102,
+    "n_docs": 10
+  },
+  "experiments_requested": [
+    {
+      "experiment_id": "s01_epochs_1_01",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 1,
+      "epochs": 1,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_1_01",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_1_01",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_2_02",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 2,
+      "epochs": 2,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_2_02",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_2_02",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_3_03",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 3,
+      "epochs": 3,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_3_03",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_3_03",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_5_04",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 5,
+      "epochs": 5,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_5_04",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_5_04",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_8_05",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 8,
+      "epochs": 8,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_8_05",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_8_05",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "s01_epochs_1_01",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "status": "completed",
+      "epochs": 1,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "seed": 42,
+      "eval_split": "dev",
+      "training_mode": "continuous_single_run_with_epoch_checkpoints",
+      "continued_from_previous_checkpoint": false,
+      "fixed_nonparametric_memory": {
+        "faiss_index_fixed": true,
+        "document_embeddings_fixed": true,
+        "dpr_context_encoder_representations_fixed": true,
+        "dpr_context_encoder_trained": false
+      },
+      "model": {
+        "class": "transformers.RagSequenceForGeneration",
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "retriever_base": "facebook/rag-sequence-nq",
+        "trainable_parameter_counts": {
+          "total": 248312064,
+          "trainable": 248312064,
+          "question_encoder_trainable": 108891648,
+          "generator_trainable": 139420416,
+          "context_encoder_trainable": 0
+        },
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+      },
+      "training": {
+        "epochs_requested": 1,
+        "epochs_completed_cumulative": 1,
+        "update_steps": 304,
+        "train_loss_mean_cumulative": 15.778389888962632,
+        "train_loss_last": 8.429157257080078,
+        "eval_metrics": {
+          "loss": 14.846761194013414,
+          "batches": 168
+        },
+        "eval_loss_time_s": 32.5,
+        "training_time_s": 1227.2,
+        "incremental_time_since_previous_checkpoint_s": 1227.2,
+        "first_backward_grad_check": {
+          "question_encoder_grad_norm": 139.3427844796136,
+          "generator_grad_norm": 1774.868891399542,
+          "context_encoder_trainable_params": 0,
+          "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+        },
+        "bf16": false,
+        "fp16": false
+      },
+      "generation": {
+        "predictions_path": "/workspace/rag6_h1_job/output/experiments/s01_epochs_1_01/predictions.kilt.jsonl",
+        "predictions_written": 669,
+        "elapsed_s": 921.21,
+        "preview": [
+          {
+            "id": "-143054837169120955",
+            "answer": "",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "50612691"
+              },
+              {
+                "wikipedia_id": "23413133"
+              },
+              {
+                "wikipedia_id": "59953606"
+              },
+              {
+                "wikipedia_id": "20860491"
+              },
+              {
+                "wikipedia_id": "434502"
+              }
+            ]
+          },
+          {
+            "id": "4892429640540595424",
+            "answer": "Shearer",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "45554141"
+              },
+              {
+                "wikipedia_id": "30388504"
+              },
+              {
+                "wikipedia_id": "24805319"
+              },
+              {
+                "wikipedia_id": "5409962"
+              },
+              {
+                "wikipedia_id": "302961"
+              }
+            ]
+          },
+          {
+            "id": "5533906981191706877",
+            "answer": "amata Banerjee",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "2382949"
+              },
+              {
+                "wikipedia_id": "2445351"
+              },
+              {
+                "wikipedia_id": "22221435"
+              },
+              {
+                "wikipedia_id": "1893658"
+              },
+              {
+                "wikipedia_id": "39567298"
+              }
+            ]
+          },
+          {
+            "id": "-4621948696356225060",
+            "answer": "",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "19103086"
+              },
+              {
+                "wikipedia_id": "1888239"
+              },
+              {
+                "wikipedia_id": "2004010"
+              },
+              {
+                "wikipedia_id": "25310762"
+              },
+              {
+                "wikipedia_id": "21648374"
+              }
+            ]
+          },
+          {
+            "id": "-6696747560626271522",
+            "answer": "leine Cornman",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "9849840"
+              },
+              {
+                "wikipedia_id": "32692825"
+              },
+              {
+                "wikipedia_id": "5019386"
+              },
+              {
+                "wikipedia_id": "48893223"
+              },
+              {
+                "wikipedia_id": "48693940"
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "downstream": {
+          "downstream": {
+            "accuracy": 0.017937219730941704,
+            "em": 0.02391629297458894,
+            "f1": 0.1614335935337431,
+            "rougel": 0.16411864579708185
+          },
+          "kilt": {
+            "KILT-accuracy": 0.016442451420029897,
+            "KILT-em": 0.02242152466367713,
+            "KILT-f1": 0.15037230803299567,
+            "KILT-rougel": 0.15096120047666858
+          },
+          "retrieval": {
+            "Rprec": 0.6083707025411061,
+            "recall@5": 0.49105630293971075
+          }
+        },
+        "retrieval": {
+          "Rprec": 0.6083707025411061,
+          "entity_in_input": 0.3183856502242152,
+          "precision@1": 0.6083707025411061,
+          "answer_in_context@1": 0.0,
+          "answer_and_ent_in_context@1": 0.0,
+          "entity_in_context@1": 0.0,
+          "precision@20": 0.044768310911809064,
+          "answer_in_context@20": 0.0,
+          "answer_and_ent_in_context@20": 0.0,
+          "entity_in_context@20": 0.0,
+          "recall@20": 0.5283507722969601,
+          "success_rate@20": 0.7997010463378177
+        }
+      },
+      "commands": {
+        "downstream": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_downstream.py /workspace/rag6_h1_job/output/experiments/s01_epochs_1_01/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl",
+          "returncode": 0,
+          "elapsed_s": 0.4,
+          "stdout": "{   'downstream': {   'accuracy': 0.017937219730941704,\n                      'em': 0.02391629297458894,\n                      'f1': 0.1614335935337431,\n                      'rougel': 0.16411864579708185},\n    'kilt': {   'KILT-accuracy': 0.016442451420029897,\n                'KILT-em': 0.02242152466367713,\n                'KILT-f1': 0.15037230803299567,\n                'KILT-rougel': 0.15096120047666858},\n    'retrieval': {'Rprec': 0.6083707025411061, 'recall@5': 0.49105630293971075}}\n",
+          "stderr": ""
+        },
+        "retrieval": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_retrieval.py /workspace/rag6_h1_job/output/experiments/s01_epochs_1_01/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl --ks 1,20",
+          "returncode": 0,
+          "elapsed_s": 0.33,
+          "stdout": "OrderedDict([   ('Rprec', 0.6083707025411061),\n                ('entity_in_input', 0.3183856502242152),\n                ('precision@1', 0.6083707025411061),\n                ('answer_in_context@1', 0.0),\n                ('answer_and_ent_in_context@1', 0.0),\n                ('entity_in_context@1', 0.0),\n                ('precision@20', 0.044768310911809064),\n                ('answer_in_context@20', 0.0),\n                ('answer_and_ent_in_context@20', 0.0),\n                ('entity_in_context@20', 0.0),\n                ('recall@20', 0.5283507722969601),\n                ('success_rate@20', 0.7997010463378177)])\n",
+          "stderr": ""
+        }
+      },
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920534844,
+      "gpu_memory_peak_mb": 18668.37,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/logs/experiment.log"
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_2_02",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "status": "completed",
+      "epochs": 2,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "seed": 42,
+      "eval_split": "dev",
+      "training_mode": "continuous_single_run_with_epoch_checkpoints",
+      "continued_from_previous_checkpoint": true,
+      "fixed_nonparametric_memory": {
+        "faiss_index_fixed": true,
+        "document_embeddings_fixed": true,
+        "dpr_context_encoder_representations_fixed": true,
+        "dpr_context_encoder_trained": false
+      },
+      "model": {
+        "class": "transformers.RagSequenceForGeneration",
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "retriever_base": "facebook/rag-sequence-nq",
+        "trainable_parameter_counts": {
+          "total": 248312064,
+          "trainable": 248312064,
+          "question_encoder_trainable": 108891648,
+          "generator_trainable": 139420416,
+          "context_encoder_trainable": 0
+        },
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+      },
+      "training": {
+        "epochs_requested": 2,
+        "epochs_completed_cumulative": 2,
+        "update_steps": 608,
+        "train_loss_mean_cumulative": 11.133212100444851,
+        "train_loss_last": 0.6205692291259766,
+        "eval_metrics": {
+          "loss": 12.549637062208992,
+          "batches": 168
+        },
+        "eval_loss_time_s": 32.19,
+        "training_time_s": 2501.27,
+        "incremental_time_since_previous_checkpoint_s": 1230.7,
+        "first_backward_grad_check": {
+          "question_encoder_grad_norm": 139.3427844796136,
+          "generator_grad_norm": 1774.868891399542,
+          "context_encoder_trainable_params": 0,
+          "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+        },
+        "bf16": false,
+        "fp16": false
+      },
+      "generation": {
+        "predictions_path": "/workspace/rag6_h1_job/output/experiments/s01_epochs_2_02/predictions.kilt.jsonl",
+        "predictions_written": 669,
+        "elapsed_s": 925.97,
+        "preview": [
+          {
+            "id": "-143054837169120955",
+            "answer": "",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "50612691"
+              },
+              {
+                "wikipedia_id": "23413133"
+              },
+              {
+                "wikipedia_id": "59953606"
+              },
+              {
+                "wikipedia_id": "8847789"
+              },
+              {
+                "wikipedia_id": "27227639"
+              }
+            ]
+          },
+          {
+            "id": "4892429640540595424",
+            "answer": "areth Barry",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "45554141"
+              },
+              {
+                "wikipedia_id": "30388504"
+              },
+              {
+                "wikipedia_id": "43255516"
+              },
+              {
+                "wikipedia_id": "24804346"
+              },
+              {
+                "wikipedia_id": "24805319"
+              }
+            ]
+          },
+          {
+            "id": "5533906981191706877",
+            "answer": "amata Banerjee",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "2382949"
+              },
+              {
+                "wikipedia_id": "16606107"
+              },
+              {
+                "wikipedia_id": "52392473"
+              },
+              {
+                "wikipedia_id": "22221435"
+              },
+              {
+                "wikipedia_id": "2445351"
+              }
+            ]
+          },
+          {
+            "id": "-4621948696356225060",
+            "answer": "",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "2171373"
+              },
+              {
+                "wikipedia_id": "4584761"
+              },
+              {
+                "wikipedia_id": "25310762"
+              },
+              {
+                "wikipedia_id": "1888239"
+              },
+              {
+                "wikipedia_id": "3168507"
+              }
+            ]
+          },
+          {
+            "id": "-6696747560626271522",
+            "answer": "ora Birch",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "468390"
+              },
+              {
+                "wikipedia_id": "2792986"
+              },
+              {
+                "wikipedia_id": "51552289"
+              },
+              {
+                "wikipedia_id": "44442"
+              },
+              {
+                "wikipedia_id": "38774399"
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "downstream": {
+          "downstream": {
+            "accuracy": 0.028400597907324365,
+            "em": 0.04035874439461883,
+            "f1": 0.2123687224584086,
+            "rougel": 0.21060692184742913
+          },
+          "kilt": {
+            "KILT-accuracy": 0.026905829596412557,
+            "KILT-em": 0.03886397608370702,
+            "KILT-f1": 0.1994140637638396,
+            "KILT-rougel": 0.19746719670671806
+          },
+          "retrieval": {
+            "Rprec": 0.6457399103139013,
+            "recall@5": 0.5320876930742399
+          }
+        },
+        "retrieval": {
+          "Rprec": 0.6457399103139013,
+          "entity_in_input": 0.3183856502242152,
+          "precision@1": 0.6457399103139013,
+          "answer_in_context@1": 0.0,
+          "answer_and_ent_in_context@1": 0.0,
+          "entity_in_context@1": 0.0,
+          "precision@20": 0.04686098654708563,
+          "answer_in_context@20": 0.0,
+          "answer_and_ent_in_context@20": 0.0,
+          "entity_in_context@20": 0.0,
+          "recall@20": 0.5566268061783752,
+          "success_rate@20": 0.8445440956651719
+        }
+      },
+      "commands": {
+        "downstream": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_downstream.py /workspace/rag6_h1_job/output/experiments/s01_epochs_2_02/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl",
+          "returncode": 0,
+          "elapsed_s": 0.4,
+          "stdout": "{   'downstream': {   'accuracy': 0.028400597907324365,\n                      'em': 0.04035874439461883,\n                      'f1': 0.2123687224584086,\n                      'rougel': 0.21060692184742913},\n    'kilt': {   'KILT-accuracy': 0.026905829596412557,\n                'KILT-em': 0.03886397608370702,\n                'KILT-f1': 0.1994140637638396,\n                'KILT-rougel': 0.19746719670671806},\n    'retrieval': {'Rprec': 0.6457399103139013, 'recall@5': 0.5320876930742399}}\n",
+          "stderr": ""
+        },
+        "retrieval": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_retrieval.py /workspace/rag6_h1_job/output/experiments/s01_epochs_2_02/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl --ks 1,20",
+          "returncode": 0,
+          "elapsed_s": 0.32,
+          "stdout": "OrderedDict([   ('Rprec', 0.6457399103139013),\n                ('entity_in_input', 0.3183856502242152),\n                ('precision@1', 0.6457399103139013),\n                ('answer_in_context@1', 0.0),\n                ('answer_and_ent_in_context@1', 0.0),\n                ('entity_in_context@1', 0.0),\n                ('precision@20', 0.04686098654708563),\n                ('answer_in_context@20', 0.0),\n                ('answer_and_ent_in_context@20', 0.0),\n                ('entity_in_context@20', 0.0),\n                ('recall@20', 0.5566268061783752),\n                ('success_rate@20', 0.8445440956651719)])\n",
+          "stderr": ""
+        }
+      },
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920550440,
+      "gpu_memory_peak_mb": 18675.83,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/logs/experiment.log"
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_3_03",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "status": "completed",
+      "epochs": 3,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "seed": 42,
+      "eval_split": "dev",
+      "training_mode": "continuous_single_run_with_epoch_checkpoints",
+      "continued_from_previous_checkpoint": true,
+      "fixed_nonparametric_memory": {
+        "faiss_index_fixed": true,
+        "document_embeddings_fixed": true,
+        "dpr_context_encoder_representations_fixed": true,
+        "dpr_context_encoder_trained": false
+      },
+      "model": {
+        "class": "transformers.RagSequenceForGeneration",
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "retriever_base": "facebook/rag-sequence-nq",
+        "trainable_parameter_counts": {
+          "total": 248312064,
+          "trainable": 248312064,
+          "question_encoder_trainable": 108891648,
+          "generator_trainable": 139420416,
+          "context_encoder_trainable": 0
+        },
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+      },
+      "training": {
+        "epochs_requested": 3,
+        "epochs_completed_cumulative": 3,
+        "update_steps": 912,
+        "train_loss_mean_cumulative": 8.865943926239485,
+        "train_loss_last": 3.6436209678649902,
+        "eval_metrics": {
+          "loss": 9.825630495236034,
+          "batches": 168
+        },
+        "eval_loss_time_s": 31.94,
+        "training_time_s": 3741.25,
+        "incremental_time_since_previous_checkpoint_s": 1195.86,
+        "first_backward_grad_check": {
+          "question_encoder_grad_norm": 139.3427844796136,
+          "generator_grad_norm": 1774.868891399542,
+          "context_encoder_trainable_params": 0,
+          "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+        },
+        "bf16": false,
+        "fp16": false
+      },
+      "generation": {
+        "predictions_path": "/workspace/rag6_h1_job/output/experiments/s01_epochs_3_03/predictions.kilt.jsonl",
+        "predictions_written": 669,
+        "elapsed_s": 894.41,
+        "preview": [
+          {
+            "id": "-143054837169120955",
+            "answer": "wood Experimental Forest",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "50612691"
+              },
+              {
+                "wikipedia_id": "23413133"
+              },
+              {
+                "wikipedia_id": "1768860"
+              },
+              {
+                "wikipedia_id": "2930359"
+              },
+              {
+                "wikipedia_id": "20860491"
+              }
+            ]
+          },
+          {
+            "id": "4892429640540595424",
+            "answer": "areth Barry",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "45554141"
+              },
+              {
+                "wikipedia_id": "30388504"
+              },
+              {
+                "wikipedia_id": "43255516"
+              },
+              {
+                "wikipedia_id": "38088179"
+              },
+              {
+                "wikipedia_id": "11409523"
+              }
+            ]
+          },
+          {
+            "id": "5533906981191706877",
+            "answer": "amata Banerjee",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "2382949"
+              },
+              {
+                "wikipedia_id": "52392473"
+              },
+              {
+                "wikipedia_id": "2445351"
+              },
+              {
+                "wikipedia_id": "290769"
+              },
+              {
+                "wikipedia_id": "25306666"
+              }
+            ]
+          },
+          {
+            "id": "-4621948696356225060",
+            "answer": "",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "25310762"
+              },
+              {
+                "wikipedia_id": "3168507"
+              },
+              {
+                "wikipedia_id": "2171373"
+              },
+              {
+                "wikipedia_id": "26823862"
+              },
+              {
+                "wikipedia_id": "384218"
+              }
+            ]
+          },
+          {
+            "id": "-6696747560626271522",
+            "answer": "lette Hiller",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "9849840"
+              },
+              {
+                "wikipedia_id": "6028109"
+              },
+              {
+                "wikipedia_id": "915315"
+              },
+              {
+                "wikipedia_id": "5019386"
+              },
+              {
+                "wikipedia_id": "16682158"
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "downstream": {
+          "downstream": {
+            "accuracy": 0.04185351270553064,
+            "em": 0.05082212257100149,
+            "f1": 0.2150299917333044,
+            "rougel": 0.21476538310309304
+          },
+          "kilt": {
+            "KILT-accuracy": 0.03886397608370702,
+            "KILT-em": 0.04783258594917788,
+            "KILT-f1": 0.20107882083146084,
+            "KILT-rougel": 0.19935977903795088
+          },
+          "retrieval": {
+            "Rprec": 0.6696562032884903,
+            "recall@5": 0.5353512705530639
+          }
+        },
+        "retrieval": {
+          "Rprec": 0.6696562032884903,
+          "entity_in_input": 0.3183856502242152,
+          "precision@1": 0.6696562032884903,
+          "answer_in_context@1": 0.0,
+          "answer_and_ent_in_context@1": 0.0,
+          "entity_in_context@1": 0.0,
+          "precision@20": 0.04611360239162971,
+          "answer_in_context@20": 0.0,
+          "answer_and_ent_in_context@20": 0.0,
+          "entity_in_context@20": 0.0,
+          "recall@20": 0.5549078226208267,
+          "success_rate@20": 0.8310911808669657
+        }
+      },
+      "commands": {
+        "downstream": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_downstream.py /workspace/rag6_h1_job/output/experiments/s01_epochs_3_03/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl",
+          "returncode": 0,
+          "elapsed_s": 0.38,
+          "stdout": "{   'downstream': {   'accuracy': 0.04185351270553064,\n                      'em': 0.05082212257100149,\n                      'f1': 0.2150299917333044,\n                      'rougel': 0.21476538310309304},\n    'kilt': {   'KILT-accuracy': 0.03886397608370702,\n                'KILT-em': 0.04783258594917788,\n                'KILT-f1': 0.20107882083146084,\n                'KILT-rougel': 0.19935977903795088},\n    'retrieval': {'Rprec': 0.6696562032884903, 'recall@5': 0.5353512705530639}}\n",
+          "stderr": ""
+        },
+        "retrieval": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_retrieval.py /workspace/rag6_h1_job/output/experiments/s01_epochs_3_03/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl --ks 1,20",
+          "returncode": 0,
+          "elapsed_s": 0.32,
+          "stdout": "OrderedDict([   ('Rprec', 0.6696562032884903),\n                ('entity_in_input', 0.3183856502242152),\n                ('precision@1', 0.6696562032884903),\n                ('answer_in_context@1', 0.0),\n                ('answer_and_ent_in_context@1', 0.0),\n                ('entity_in_context@1', 0.0),\n                ('precision@20', 0.04611360239162971),\n                ('answer_in_context@20', 0.0),\n                ('answer_and_ent_in_context@20', 0.0),\n                ('entity_in_context@20', 0.0),\n                ('recall@20', 0.5549078226208267),\n                ('success_rate@20', 0.8310911808669657)])\n",
+          "stderr": ""
+        }
+      },
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920630592,
+      "gpu_memory_peak_mb": 18675.83,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/logs/experiment.log"
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_5_04",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "status": "completed",
+      "epochs": 5,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "seed": 42,
+      "eval_split": "dev",
+      "training_mode": "continuous_single_run_with_epoch_checkpoints",
+      "continued_from_previous_checkpoint": true,
+      "fixed_nonparametric_memory": {
+        "faiss_index_fixed": true,
+        "document_embeddings_fixed": true,
+        "dpr_context_encoder_representations_fixed": true,
+        "dpr_context_encoder_trained": false
+      },
+      "model": {
+        "class": "transformers.RagSequenceForGeneration",
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "retriever_base": "facebook/rag-sequence-nq",
+        "trainable_parameter_counts": {
+          "total": 248312064,
+          "trainable": 248312064,
+          "question_encoder_trainable": 108891648,
+          "generator_trainable": 139420416,
+          "context_encoder_trainable": 0
+        },
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+      },
+      "training": {
+        "epochs_requested": 5,
+        "epochs_completed_cumulative": 5,
+        "update_steps": 1520,
+        "train_loss_mean_cumulative": 6.340510477388805,
+        "train_loss_last": 0.0719388872385025,
+        "eval_metrics": {
+          "loss": 8.9652155437285,
+          "batches": 168
+        },
+        "eval_loss_time_s": 31.89,
+        "training_time_s": 5233.39,
+        "incremental_time_since_previous_checkpoint_s": 1448.57,
+        "first_backward_grad_check": {
+          "question_encoder_grad_norm": 139.3427844796136,
+          "generator_grad_norm": 1774.868891399542,
+          "context_encoder_trainable_params": 0,
+          "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+        },
+        "bf16": false,
+        "fp16": false
+      },
+      "generation": {
+        "predictions_path": "/workspace/rag6_h1_job/output/experiments/s01_epochs_5_04/predictions.kilt.jsonl",
+        "predictions_written": 669,
+        "elapsed_s": 921.84,
+        "preview": [
+          {
+            "id": "-143054837169120955",
+            "answer": "urok Redwood Experimental Forest",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "50612691"
+              },
+              {
+                "wikipedia_id": "23413133"
+              },
+              {
+                "wikipedia_id": "2930359"
+              },
+              {
+                "wikipedia_id": "2152015"
+              },
+              {
+                "wikipedia_id": "434502"
+              }
+            ]
+          },
+          {
+            "id": "4892429640540595424",
+            "answer": "areth Barry",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "45554141"
+              },
+              {
+                "wikipedia_id": "30388504"
+              },
+              {
+                "wikipedia_id": "24805319"
+              },
+              {
+                "wikipedia_id": "205247"
+              },
+              {
+                "wikipedia_id": "11409523"
+              }
+            ]
+          },
+          {
+            "id": "5533906981191706877",
+            "answer": "amata Banerjee",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "2382949"
+              },
+              {
+                "wikipedia_id": "46680971"
+              },
+              {
+                "wikipedia_id": "22221435"
+              },
+              {
+                "wikipedia_id": "373920"
+              },
+              {
+                "wikipedia_id": "2445351"
+              }
+            ]
+          },
+          {
+            "id": "-4621948696356225060",
+            "answer": "",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "1888239"
+              },
+              {
+                "wikipedia_id": "25310762"
+              },
+              {
+                "wikipedia_id": "2171373"
+              },
+              {
+                "wikipedia_id": "4584761"
+              },
+              {
+                "wikipedia_id": "3168507"
+              }
+            ]
+          },
+          {
+            "id": "-6696747560626271522",
+            "answer": "il Minty",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "2792986"
+              },
+              {
+                "wikipedia_id": "11077239"
+              },
+              {
+                "wikipedia_id": "44442"
+              },
+              {
+                "wikipedia_id": "40006484"
+              },
+              {
+                "wikipedia_id": "34890432"
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "downstream": {
+          "downstream": {
+            "accuracy": 0.03886397608370702,
+            "em": 0.05082212257100149,
+            "f1": 0.2413743622263801,
+            "rougel": 0.24114965580802966
+          },
+          "kilt": {
+            "KILT-accuracy": 0.03139013452914798,
+            "KILT-em": 0.04185351270553064,
+            "KILT-f1": 0.2201984778217962,
+            "KILT-rougel": 0.2189928640926116
+          },
+          "retrieval": {
+            "Rprec": 0.6651718983557549,
+            "recall@5": 0.5360239162929742
+          }
+        },
+        "retrieval": {
+          "Rprec": 0.6651718983557549,
+          "entity_in_input": 0.3183856502242152,
+          "precision@1": 0.6651718983557549,
+          "answer_in_context@1": 0.0,
+          "answer_and_ent_in_context@1": 0.0,
+          "entity_in_context@1": 0.0,
+          "precision@20": 0.047384155455904756,
+          "answer_in_context@20": 0.0,
+          "answer_and_ent_in_context@20": 0.0,
+          "entity_in_context@20": 0.0,
+          "recall@20": 0.5616841056302934,
+          "success_rate@20": 0.8490284005979073
+        }
+      },
+      "commands": {
+        "downstream": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_downstream.py /workspace/rag6_h1_job/output/experiments/s01_epochs_5_04/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl",
+          "returncode": 0,
+          "elapsed_s": 0.4,
+          "stdout": "{   'downstream': {   'accuracy': 0.03886397608370702,\n                      'em': 0.05082212257100149,\n                      'f1': 0.2413743622263801,\n                      'rougel': 0.24114965580802966},\n    'kilt': {   'KILT-accuracy': 0.03139013452914798,\n                'KILT-em': 0.04185351270553064,\n                'KILT-f1': 0.2201984778217962,\n                'KILT-rougel': 0.2189928640926116},\n    'retrieval': {'Rprec': 0.6651718983557549, 'recall@5': 0.5360239162929742}}\n",
+          "stderr": ""
+        },
+        "retrieval": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_retrieval.py /workspace/rag6_h1_job/output/experiments/s01_epochs_5_04/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl --ks 1,20",
+          "returncode": 0,
+          "elapsed_s": 0.32,
+          "stdout": "OrderedDict([   ('Rprec', 0.6651718983557549),\n                ('entity_in_input', 0.3183856502242152),\n                ('precision@1', 0.6651718983557549),\n                ('answer_in_context@1', 0.0),\n                ('answer_and_ent_in_context@1', 0.0),\n                ('entity_in_context@1', 0.0),\n                ('precision@20', 0.047384155455904756),\n                ('answer_in_context@20', 0.0),\n                ('answer_and_ent_in_context@20', 0.0),\n                ('entity_in_context@20', 0.0),\n                ('recall@20', 0.5616841056302934),\n                ('success_rate@20', 0.8490284005979073)])\n",
+          "stderr": ""
+        }
+      },
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920631983,
+      "gpu_memory_peak_mb": 18675.83,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/logs/experiment.log"
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_8_05",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "status": "completed",
+      "epochs": 8,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "seed": 42,
+      "eval_split": "dev",
+      "training_mode": "continuous_single_run_with_epoch_checkpoints",
+      "continued_from_previous_checkpoint": true,
+      "fixed_nonparametric_memory": {
+        "faiss_index_fixed": true,
+        "document_embeddings_fixed": true,
+        "dpr_context_encoder_representations_fixed": true,
+        "dpr_context_encoder_trained": false
+      },
+      "model": {
+        "class": "transformers.RagSequenceForGeneration",
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "retriever_base": "facebook/rag-sequence-nq",
+        "trainable_parameter_counts": {
+          "total": 248312064,
+          "trainable": 248312064,
+          "question_encoder_trainable": 108891648,
+          "generator_trainable": 139420416,
+          "context_encoder_trainable": 0
+        },
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+      },
+      "training": {
+        "epochs_requested": 8,
+        "epochs_completed_cumulative": 8,
+        "update_steps": 2432,
+        "train_loss_mean_cumulative": 4.542475089886179,
+        "train_loss_last": 0.9351263046264648,
+        "eval_metrics": {
+          "loss": 9.25331889944417,
+          "batches": 168
+        },
+        "eval_loss_time_s": 32.14,
+        "training_time_s": 6933.42,
+        "incremental_time_since_previous_checkpoint_s": 1657.6,
+        "first_backward_grad_check": {
+          "question_encoder_grad_norm": 139.3427844796136,
+          "generator_grad_norm": 1774.868891399542,
+          "context_encoder_trainable_params": 0,
+          "rag_labels_padding_policy": "pad_token_id_not_minus_100"
+        },
+        "bf16": false,
+        "fp16": false
+      },
+      "generation": {
+        "predictions_path": "/workspace/rag6_h1_job/output/experiments/s01_epochs_8_05/predictions.kilt.jsonl",
+        "predictions_written": 669,
+        "elapsed_s": 898.07,
+        "preview": [
+          {
+            "id": "-143054837169120955",
+            "answer": "wood Experimental Forest",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "50612691"
+              },
+              {
+                "wikipedia_id": "23413133"
+              },
+              {
+                "wikipedia_id": "2930359"
+              },
+              {
+                "wikipedia_id": "434502"
+              },
+              {
+                "wikipedia_id": "2152015"
+              }
+            ]
+          },
+          {
+            "id": "4892429640540595424",
+            "answer": "areth Barry",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "45554141"
+              },
+              {
+                "wikipedia_id": "30388504"
+              },
+              {
+                "wikipedia_id": "24805319"
+              },
+              {
+                "wikipedia_id": "11409523"
+              },
+              {
+                "wikipedia_id": "302961"
+              }
+            ]
+          },
+          {
+            "id": "5533906981191706877",
+            "answer": "amata Banerjee",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "2382949"
+              },
+              {
+                "wikipedia_id": "46680971"
+              },
+              {
+                "wikipedia_id": "373920"
+              },
+              {
+                "wikipedia_id": "2445351"
+              },
+              {
+                "wikipedia_id": "22221435"
+              }
+            ]
+          },
+          {
+            "id": "-4621948696356225060",
+            "answer": "",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "25310762"
+              },
+              {
+                "wikipedia_id": "1888239"
+              },
+              {
+                "wikipedia_id": "2171373"
+              },
+              {
+                "wikipedia_id": "3168507"
+              },
+              {
+                "wikipedia_id": "4584761"
+              }
+            ]
+          },
+          {
+            "id": "-6696747560626271522",
+            "answer": "ora Birch",
+            "provenance_preview": [
+              {
+                "wikipedia_id": "44442"
+              },
+              {
+                "wikipedia_id": "34890432"
+              },
+              {
+                "wikipedia_id": "10292841"
+              },
+              {
+                "wikipedia_id": "5019386"
+              },
+              {
+                "wikipedia_id": "16682158"
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "downstream": {
+          "downstream": {
+            "accuracy": 0.03587443946188341,
+            "em": 0.04932735426008968,
+            "f1": 0.23637180496848129,
+            "rougel": 0.23732589540131596
+          },
+          "kilt": {
+            "KILT-accuracy": 0.0343796711509716,
+            "KILT-em": 0.04633781763826607,
+            "KILT-f1": 0.22220600066814786,
+            "KILT-rougel": 0.22187521102322147
+          },
+          "retrieval": {
+            "Rprec": 0.6517189835575485,
+            "recall@5": 0.5333582461385149
+          }
+        },
+        "retrieval": {
+          "Rprec": 0.6517189835575485,
+          "entity_in_input": 0.3183856502242152,
+          "precision@1": 0.6517189835575485,
+          "answer_in_context@1": 0.0,
+          "answer_and_ent_in_context@1": 0.0,
+          "entity_in_context@1": 0.0,
+          "precision@20": 0.046562032884903265,
+          "answer_in_context@20": 0.0,
+          "answer_and_ent_in_context@20": 0.0,
+          "entity_in_context@20": 0.0,
+          "recall@20": 0.5551569506726454,
+          "success_rate@20": 0.8415545590433483
+        }
+      },
+      "commands": {
+        "downstream": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_downstream.py /workspace/rag6_h1_job/output/experiments/s01_epochs_8_05/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl",
+          "returncode": 0,
+          "elapsed_s": 0.39,
+          "stdout": "{   'downstream': {   'accuracy': 0.03587443946188341,\n                      'em': 0.04932735426008968,\n                      'f1': 0.23637180496848129,\n                      'rougel': 0.23732589540131596},\n    'kilt': {   'KILT-accuracy': 0.0343796711509716,\n                'KILT-em': 0.04633781763826607,\n                'KILT-f1': 0.22220600066814786,\n                'KILT-rougel': 0.22187521102322147},\n    'retrieval': {'Rprec': 0.6517189835575485, 'recall@5': 0.5333582461385149}}\n",
+          "stderr": ""
+        },
+        "retrieval": {
+          "cmd": "/opt/venv/bin/python /opt/KILT/kilt/eval_retrieval.py /workspace/rag6_h1_job/output/experiments/s01_epochs_8_05/predictions.kilt.jsonl /workspace/rag6_h1_job/input/dev.jsonl --ks 1,20",
+          "returncode": 0,
+          "elapsed_s": 0.32,
+          "stdout": "OrderedDict([   ('Rprec', 0.6517189835575485),\n                ('entity_in_input', 0.3183856502242152),\n                ('precision@1', 0.6517189835575485),\n                ('answer_in_context@1', 0.0),\n                ('answer_and_ent_in_context@1', 0.0),\n                ('entity_in_context@1', 0.0),\n                ('precision@20', 0.046562032884903265),\n                ('answer_in_context@20', 0.0),\n                ('answer_and_ent_in_context@20', 0.0),\n                ('entity_in_context@20', 0.0),\n                ('recall@20', 0.5551569506726454),\n                ('success_rate@20', 0.8415545590433483)])\n",
+          "stderr": ""
+        }
+      },
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920652901,
+      "gpu_memory_peak_mb": 18675.83,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/logs/experiment.log"
+      }
+    }
+  ],
+  "result_rows": [
+    {
+      "experiment_id": "s01_epochs_1_01",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 1,
+      "epochs": 1,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "stable_epochs_used": null,
+      "stable_n_docs_used": null,
+      "eval_loss": 14.846761194013414,
+      "kilt_downstream_metrics": {
+        "downstream": {
+          "accuracy": 0.017937219730941704,
+          "em": 0.02391629297458894,
+          "f1": 0.1614335935337431,
+          "rougel": 0.16411864579708185
+        },
+        "kilt": {
+          "KILT-accuracy": 0.016442451420029897,
+          "KILT-em": 0.02242152466367713,
+          "KILT-f1": 0.15037230803299567,
+          "KILT-rougel": 0.15096120047666858
+        },
+        "retrieval": {
+          "Rprec": 0.6083707025411061,
+          "recall@5": 0.49105630293971075
+        }
+      },
+      "retrieval_metrics": {
+        "Rprec": 0.6083707025411061,
+        "entity_in_input": 0.3183856502242152,
+        "precision@1": 0.6083707025411061,
+        "answer_in_context@1": 0.0,
+        "answer_and_ent_in_context@1": 0.0,
+        "entity_in_context@1": 0.0,
+        "precision@20": 0.044768310911809064,
+        "answer_in_context@20": 0.0,
+        "answer_and_ent_in_context@20": 0.0,
+        "entity_in_context@20": 0.0,
+        "recall@20": 0.5283507722969601,
+        "success_rate@20": 0.7997010463378177
+      },
+      "downstream_accuracy": 0.017937219730941704,
+      "downstream_em": 0.02391629297458894,
+      "downstream_f1": 0.1614335935337431,
+      "downstream_rougel": 0.16411864579708185,
+      "kilt_accuracy": 0.016442451420029897,
+      "kilt_em": 0.02242152466367713,
+      "kilt_f1": 0.15037230803299567,
+      "kilt_rougel": 0.15096120047666858,
+      "retrieval_recall_at_1": null,
+      "retrieval_recall_at_20": 0.5283507722969601,
+      "retrieval_recall_at_100": null,
+      "retrieval_rprec": 0.6083707025411061,
+      "training_time_s": 1227.2,
+      "inference_time_s": 921.21,
+      "train_steps": 304,
+      "eval_predictions_count": 669,
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920534844,
+      "gpu_memory_peak_mb": 18668.37,
+      "status": "completed",
+      "gpu_session_id": "gpu_session_stage_1_H1_epochs_continuous",
+      "vast_instance_id": "",
+      "vast_offer_id_documentation_only": 35530008,
+      "vast_country_documentation_only": null,
+      "vast_dph_total_documentation_only": 0.6634074074074074,
+      "vast_dlperf_per_dphtotal_documentation_only": 299.4102239849553,
+      "vast_inet_down_cost_documentation_only": 0.0026041666666666665,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/logs/experiment.log"
+      },
+      "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/reports/experiment_report.json",
+      "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_1_01/logs/experiment.log",
+      "notes": "H1 checkpoint jednego ciągłego treningu. Pola Vast tylko dokumentacyjne."
+    },
+    {
+      "experiment_id": "s01_epochs_2_02",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 2,
+      "epochs": 2,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "stable_epochs_used": null,
+      "stable_n_docs_used": null,
+      "eval_loss": 12.549637062208992,
+      "kilt_downstream_metrics": {
+        "downstream": {
+          "accuracy": 0.028400597907324365,
+          "em": 0.04035874439461883,
+          "f1": 0.2123687224584086,
+          "rougel": 0.21060692184742913
+        },
+        "kilt": {
+          "KILT-accuracy": 0.026905829596412557,
+          "KILT-em": 0.03886397608370702,
+          "KILT-f1": 0.1994140637638396,
+          "KILT-rougel": 0.19746719670671806
+        },
+        "retrieval": {
+          "Rprec": 0.6457399103139013,
+          "recall@5": 0.5320876930742399
+        }
+      },
+      "retrieval_metrics": {
+        "Rprec": 0.6457399103139013,
+        "entity_in_input": 0.3183856502242152,
+        "precision@1": 0.6457399103139013,
+        "answer_in_context@1": 0.0,
+        "answer_and_ent_in_context@1": 0.0,
+        "entity_in_context@1": 0.0,
+        "precision@20": 0.04686098654708563,
+        "answer_in_context@20": 0.0,
+        "answer_and_ent_in_context@20": 0.0,
+        "entity_in_context@20": 0.0,
+        "recall@20": 0.5566268061783752,
+        "success_rate@20": 0.8445440956651719
+      },
+      "downstream_accuracy": 0.028400597907324365,
+      "downstream_em": 0.04035874439461883,
+      "downstream_f1": 0.2123687224584086,
+      "downstream_rougel": 0.21060692184742913,
+      "kilt_accuracy": 0.026905829596412557,
+      "kilt_em": 0.03886397608370702,
+      "kilt_f1": 0.1994140637638396,
+      "kilt_rougel": 0.19746719670671806,
+      "retrieval_recall_at_1": null,
+      "retrieval_recall_at_20": 0.5566268061783752,
+      "retrieval_recall_at_100": null,
+      "retrieval_rprec": 0.6457399103139013,
+      "training_time_s": 2501.27,
+      "inference_time_s": 925.97,
+      "train_steps": 608,
+      "eval_predictions_count": 669,
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920550440,
+      "gpu_memory_peak_mb": 18675.83,
+      "status": "completed",
+      "gpu_session_id": "gpu_session_stage_1_H1_epochs_continuous",
+      "vast_instance_id": "",
+      "vast_offer_id_documentation_only": 35530008,
+      "vast_country_documentation_only": null,
+      "vast_dph_total_documentation_only": 0.6634074074074074,
+      "vast_dlperf_per_dphtotal_documentation_only": 299.4102239849553,
+      "vast_inet_down_cost_documentation_only": 0.0026041666666666665,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/logs/experiment.log"
+      },
+      "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/reports/experiment_report.json",
+      "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_2_02/logs/experiment.log",
+      "notes": "H1 checkpoint jednego ciągłego treningu. Pola Vast tylko dokumentacyjne."
+    },
+    {
+      "experiment_id": "s01_epochs_3_03",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 3,
+      "epochs": 3,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "stable_epochs_used": null,
+      "stable_n_docs_used": null,
+      "eval_loss": 9.825630495236034,
+      "kilt_downstream_metrics": {
+        "downstream": {
+          "accuracy": 0.04185351270553064,
+          "em": 0.05082212257100149,
+          "f1": 0.2150299917333044,
+          "rougel": 0.21476538310309304
+        },
+        "kilt": {
+          "KILT-accuracy": 0.03886397608370702,
+          "KILT-em": 0.04783258594917788,
+          "KILT-f1": 0.20107882083146084,
+          "KILT-rougel": 0.19935977903795088
+        },
+        "retrieval": {
+          "Rprec": 0.6696562032884903,
+          "recall@5": 0.5353512705530639
+        }
+      },
+      "retrieval_metrics": {
+        "Rprec": 0.6696562032884903,
+        "entity_in_input": 0.3183856502242152,
+        "precision@1": 0.6696562032884903,
+        "answer_in_context@1": 0.0,
+        "answer_and_ent_in_context@1": 0.0,
+        "entity_in_context@1": 0.0,
+        "precision@20": 0.04611360239162971,
+        "answer_in_context@20": 0.0,
+        "answer_and_ent_in_context@20": 0.0,
+        "entity_in_context@20": 0.0,
+        "recall@20": 0.5549078226208267,
+        "success_rate@20": 0.8310911808669657
+      },
+      "downstream_accuracy": 0.04185351270553064,
+      "downstream_em": 0.05082212257100149,
+      "downstream_f1": 0.2150299917333044,
+      "downstream_rougel": 0.21476538310309304,
+      "kilt_accuracy": 0.03886397608370702,
+      "kilt_em": 0.04783258594917788,
+      "kilt_f1": 0.20107882083146084,
+      "kilt_rougel": 0.19935977903795088,
+      "retrieval_recall_at_1": null,
+      "retrieval_recall_at_20": 0.5549078226208267,
+      "retrieval_recall_at_100": null,
+      "retrieval_rprec": 0.6696562032884903,
+      "training_time_s": 3741.25,
+      "inference_time_s": 894.41,
+      "train_steps": 912,
+      "eval_predictions_count": 669,
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920630592,
+      "gpu_memory_peak_mb": 18675.83,
+      "status": "completed",
+      "gpu_session_id": "gpu_session_stage_1_H1_epochs_continuous",
+      "vast_instance_id": "",
+      "vast_offer_id_documentation_only": 35530008,
+      "vast_country_documentation_only": null,
+      "vast_dph_total_documentation_only": 0.6634074074074074,
+      "vast_dlperf_per_dphtotal_documentation_only": 299.4102239849553,
+      "vast_inet_down_cost_documentation_only": 0.0026041666666666665,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/logs/experiment.log"
+      },
+      "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/reports/experiment_report.json",
+      "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_3_03/logs/experiment.log",
+      "notes": "H1 checkpoint jednego ciągłego treningu. Pola Vast tylko dokumentacyjne."
+    },
+    {
+      "experiment_id": "s01_epochs_5_04",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 5,
+      "epochs": 5,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "stable_epochs_used": null,
+      "stable_n_docs_used": null,
+      "eval_loss": 8.9652155437285,
+      "kilt_downstream_metrics": {
+        "downstream": {
+          "accuracy": 0.03886397608370702,
+          "em": 0.05082212257100149,
+          "f1": 0.2413743622263801,
+          "rougel": 0.24114965580802966
+        },
+        "kilt": {
+          "KILT-accuracy": 0.03139013452914798,
+          "KILT-em": 0.04185351270553064,
+          "KILT-f1": 0.2201984778217962,
+          "KILT-rougel": 0.2189928640926116
+        },
+        "retrieval": {
+          "Rprec": 0.6651718983557549,
+          "recall@5": 0.5360239162929742
+        }
+      },
+      "retrieval_metrics": {
+        "Rprec": 0.6651718983557549,
+        "entity_in_input": 0.3183856502242152,
+        "precision@1": 0.6651718983557549,
+        "answer_in_context@1": 0.0,
+        "answer_and_ent_in_context@1": 0.0,
+        "entity_in_context@1": 0.0,
+        "precision@20": 0.047384155455904756,
+        "answer_in_context@20": 0.0,
+        "answer_and_ent_in_context@20": 0.0,
+        "entity_in_context@20": 0.0,
+        "recall@20": 0.5616841056302934,
+        "success_rate@20": 0.8490284005979073
+      },
+      "downstream_accuracy": 0.03886397608370702,
+      "downstream_em": 0.05082212257100149,
+      "downstream_f1": 0.2413743622263801,
+      "downstream_rougel": 0.24114965580802966,
+      "kilt_accuracy": 0.03139013452914798,
+      "kilt_em": 0.04185351270553064,
+      "kilt_f1": 0.2201984778217962,
+      "kilt_rougel": 0.2189928640926116,
+      "retrieval_recall_at_1": null,
+      "retrieval_recall_at_20": 0.5616841056302934,
+      "retrieval_recall_at_100": null,
+      "retrieval_rprec": 0.6651718983557549,
+      "training_time_s": 5233.39,
+      "inference_time_s": 921.84,
+      "train_steps": 1520,
+      "eval_predictions_count": 669,
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920631983,
+      "gpu_memory_peak_mb": 18675.83,
+      "status": "completed",
+      "gpu_session_id": "gpu_session_stage_1_H1_epochs_continuous",
+      "vast_instance_id": "",
+      "vast_offer_id_documentation_only": 35530008,
+      "vast_country_documentation_only": null,
+      "vast_dph_total_documentation_only": 0.6634074074074074,
+      "vast_dlperf_per_dphtotal_documentation_only": 299.4102239849553,
+      "vast_inet_down_cost_documentation_only": 0.0026041666666666665,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/logs/experiment.log"
+      },
+      "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/reports/experiment_report.json",
+      "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_5_04/logs/experiment.log",
+      "notes": "H1 checkpoint jednego ciągłego treningu. Pola Vast tylko dokumentacyjne."
+    },
+    {
+      "experiment_id": "s01_epochs_8_05",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 8,
+      "epochs": 8,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "stable_epochs_used": null,
+      "stable_n_docs_used": null,
+      "eval_loss": 9.25331889944417,
+      "kilt_downstream_metrics": {
+        "downstream": {
+          "accuracy": 0.03587443946188341,
+          "em": 0.04932735426008968,
+          "f1": 0.23637180496848129,
+          "rougel": 0.23732589540131596
+        },
+        "kilt": {
+          "KILT-accuracy": 0.0343796711509716,
+          "KILT-em": 0.04633781763826607,
+          "KILT-f1": 0.22220600066814786,
+          "KILT-rougel": 0.22187521102322147
+        },
+        "retrieval": {
+          "Rprec": 0.6517189835575485,
+          "recall@5": 0.5333582461385149
+        }
+      },
+      "retrieval_metrics": {
+        "Rprec": 0.6517189835575485,
+        "entity_in_input": 0.3183856502242152,
+        "precision@1": 0.6517189835575485,
+        "answer_in_context@1": 0.0,
+        "answer_and_ent_in_context@1": 0.0,
+        "entity_in_context@1": 0.0,
+        "precision@20": 0.046562032884903265,
+        "answer_in_context@20": 0.0,
+        "answer_and_ent_in_context@20": 0.0,
+        "entity_in_context@20": 0.0,
+        "recall@20": 0.5551569506726454,
+        "success_rate@20": 0.8415545590433483
+      },
+      "downstream_accuracy": 0.03587443946188341,
+      "downstream_em": 0.04932735426008968,
+      "downstream_f1": 0.23637180496848129,
+      "downstream_rougel": 0.23732589540131596,
+      "kilt_accuracy": 0.0343796711509716,
+      "kilt_em": 0.04633781763826607,
+      "kilt_f1": 0.22220600066814786,
+      "kilt_rougel": 0.22187521102322147,
+      "retrieval_recall_at_1": null,
+      "retrieval_recall_at_20": 0.5551569506726454,
+      "retrieval_recall_at_100": null,
+      "retrieval_rprec": 0.6517189835575485,
+      "training_time_s": 6933.42,
+      "inference_time_s": 898.07,
+      "train_steps": 2432,
+      "eval_predictions_count": 669,
+      "input_artifact_bytes": 932906967,
+      "output_artifact_bytes": 920652901,
+      "gpu_memory_peak_mb": 18675.83,
+      "status": "completed",
+      "gpu_session_id": "gpu_session_stage_1_H1_epochs_continuous",
+      "vast_instance_id": "",
+      "vast_offer_id_documentation_only": 35530008,
+      "vast_country_documentation_only": null,
+      "vast_dph_total_documentation_only": 0.6634074074074074,
+      "vast_dlperf_per_dphtotal_documentation_only": 299.4102239849553,
+      "vast_inet_down_cost_documentation_only": 0.0026041666666666665,
+      "artifact_paths": {
+        "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/reports/experiment_report.json",
+        "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/logs/experiment.log"
+      },
+      "report_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/reports/experiment_report.json",
+      "model_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/experiments/s01_epochs_8_05/logs/experiment.log",
+      "notes": "H1 checkpoint jednego ciągłego treningu. Pola Vast tylko dokumentacyjne."
+    }
+  ],
+  "minio": {
+    "endpoint": "217.154.250.152:9010",
+    "bucket": "rag-test",
+    "input_prefix": "section-3-3/input/dataset_ks_100MB__tasks_3pct",
+    "output_prefix": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c",
+    "downloads": [
+      {
+        "object_name": "section-3-3/input/dataset_ks_100MB__tasks_3pct/train.jsonl",
+        "local_path": "/workspace/rag6_h1_job/input/train.jsonl",
+        "size_bytes": 1527311,
+        "compressed": false
+      },
+      {
+        "object_name": "section-3-3/input/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+        "local_path": "/workspace/rag6_h1_job/input/dev.jsonl",
+        "size_bytes": 1976750,
+        "compressed": false
+      },
+      {
+        "object_name": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz",
+        "local_path": "/workspace/rag6_h1_job/input/retriever_artifacts.tar.gz",
+        "size_bytes": 929402906,
+        "compressed": true
+      }
+    ],
+    "uploads": [
+      {
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/reports/h1_stage_report.json",
+        "etag": "fa819df91645d8e3252132fb4902720b",
+        "size_bytes": 96544
+      },
+      {
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/tables/experiment_results.h1.json",
+        "etag": "328a4fd61ca9480209478acba9a843bf",
+        "size_bytes": 21844
+      },
+      {
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/tables/experiment_results.h1.csv",
+        "etag": "b48444d62dc8034eb301f44f1cd6cbaa",
+        "size_bytes": 14315
+      },
+      {
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/logs/h1_stage.log",
+        "etag": "388c318f25d4e56868119f9e0ee262fc",
+        "size_bytes": 21056
+      }
+    ],
+    "status_uploads": [
+      {
+        "stage": "started",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/status/started.json",
+        "etag": "e797bbd29dba81f909f1b951b45351d7",
+        "size_bytes": 475
+      },
+      {
+        "stage": "gpu-smoke-ok",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/status/gpu-smoke-ok.json",
+        "etag": "a9b046360fe33d0dab99e090e5f585c5",
+        "size_bytes": 111
+      },
+      {
+        "stage": "datasets-built",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/status/datasets-built.json",
+        "etag": "b1dc802754b214a187d4f78f1a5146c3",
+        "size_bytes": 101
+      },
+      {
+        "stage": "retriever-loaded",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/status/retriever-loaded.json",
+        "etag": "c32153fb687185f1885d731f49124735",
+        "size_bytes": 97
+      },
+      {
+        "stage": "experiment-s01_epochs_1_01-finished",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/status/experiment-s01_epochs_1_01-finished.json",
+        "etag": "61a44c5505287d57b0c6ee6359c6df15",
+        "size_bytes": 162
+      },
+      {
+        "stage": "experiment-s01_epochs_2_02-finished",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/status/experiment-s01_epochs_2_02-finished.json",
+        "etag": "805cba1fe79b36ab192043b90d4bec6f",
+        "size_bytes": 162
+      },
+      {
+        "stage": "experiment-s01_epochs_3_03-finished",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/status/experiment-s01_epochs_3_03-finished.json",
+        "etag": "454cb3750f050fcdc6c702ff837ce745",
+        "size_bytes": 161
+      },
+      {
+        "stage": "experiment-s01_epochs_5_04-finished",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/status/experiment-s01_epochs_5_04-finished.json",
+        "etag": "8ea0037a53348f59c63b93ff215305c0",
+        "size_bytes": 159
+      },
+      {
+        "stage": "experiment-s01_epochs_8_05-finished",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_dfa3bd2d0f2c/status/experiment-s01_epochs_8_05-finished.json",
+        "etag": "6317f249ce97ac6082f9a9a4a06a9b12",
+        "size_bytes": 160
+      }
+    ],
+    "all_uploads_ok": true
+  },
+  "stage_tables": {
+    "json_path": "/workspace/rag6_h1_job/output/experiment_results.h1.json",
+    "csv_path": "/workspace/rag6_h1_job/output/experiment_results.h1.csv"
+  },
+  "status": "completed"
+}

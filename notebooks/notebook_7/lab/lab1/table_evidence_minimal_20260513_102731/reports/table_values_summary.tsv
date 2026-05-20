@@ -1,0 +1,22 @@
+section	ratio	method	value	unit_or_metric	evidence
+precision	1/64	BM25	0.7044088176352705	precision@1	metrics/ks_1over64_bm25_train.metrics.txt
+precision	1/64	DPR	0.9448897795591182	precision@1	metrics/ks_1over64_dpr_train.metrics.txt
+precision	1/512	BM25	0.864	precision@1	metrics/ks_1over512_bm25_train.metrics.txt
+precision	1/512	DPR	0.992	precision@1	metrics/ks_1over512_dpr_train.metrics.txt
+precision	1/4096	BM25	0.8125	precision@1	metrics/ks_1over4096_bm25_train.metrics.txt
+precision	1/4096	DPR	1.0	precision@1	metrics/ks_1over4096_dpr_train.metrics.txt
+size	1/64	corpus	469 MB	passages	data/ks/nq_seed42/ks_1over64/psgs_w100/psgs_w100.jsonl
+size	1/64	DPR	1.1 GB	index	indexes/dpr/nq_seed42/ks_1over64/faiss.dpr_flatip
+size	1/64	BM25	358 MB	index	bm25_time/bm25_index_1over64.time.txt
+size	1/512	corpus	58 MB	passages	data/ks/nq_seed42/ks_1over512/psgs_w100/psgs_w100.jsonl
+size	1/512	DPR	140 MB	index	indexes/dpr/nq_seed42/ks_1over512/faiss.dpr_flatip
+size	1/512	BM25	45 MB	index	bm25_time/bm25_index_1over512.time.txt
+size	1/4096	corpus	6.9 MB	passages	data/ks/nq_seed42/ks_1over4096/psgs_w100/psgs_w100.jsonl
+size	1/4096	DPR	17 MB	index	indexes/dpr/nq_seed42/ks_1over4096/faiss.dpr_flatip
+size	1/4096	BM25	5.6 MB	index	bm25_time/bm25_index_1over4096.time.txt
+build_time	1/64	BM25	00:00:42	time	bm25_time/bm25_index_1over64.time.txt
+build_time	1/512	BM25	00:00:08	time	bm25_time/bm25_index_1over512.time.txt
+build_time	1/4096	BM25	00:00:03	time	bm25_time/bm25_index_1over4096.time.txt
+build_time	1/64	DPR	14:01:07	time	dpr_meta/ks_1over64.meta.json
+build_time	1/512	DPR	01:44:20	time	dpr_meta/ks_1over512.meta.json
+build_time	1/4096	DPR	00:12:31	time	dpr_meta/ks_1over4096.meta.json

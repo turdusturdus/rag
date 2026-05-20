@@ -1,0 +1,57 @@
+{
+  "seed": 42,
+  "dev_questions_target": 2837,
+  "paths": {
+    "train_source_original_or_backup": "/home/suduvis/Studia/magisterka/rag/data/nq-train-kilt.original.jsonl",
+    "train": "/home/suduvis/Studia/magisterka/rag/data/nq-train-kilt.jsonl",
+    "dev": "/home/suduvis/Studia/magisterka/rag/data/nq-dev-kilt.jsonl",
+    "test": "/home/suduvis/Studia/magisterka/rag/data/nq-test-kilt.jsonl",
+    "train_backup": "/home/suduvis/Studia/magisterka/rag/data/nq-train-kilt.original.jsonl"
+  },
+  "filtering": {
+    "source_questions_total": 87372,
+    "source_questions_with_any_provenance": 76945,
+    "removed_no_provenance": 10427,
+    "removed_no_provenance_pct": 11.934029208442064
+  },
+  "sampling": {
+    "train_eligible_after_filtering_dev": 76945,
+    "duplicate_train_ids_skipped_for_sampling": 0,
+    "sampled_test_questions": 2837,
+    "removed_from_train_to_test": 2837
+  },
+  "splits": {
+    "train": {
+      "path": "/home/suduvis/Studia/magisterka/rag/data/nq-train-kilt.jsonl",
+      "questions": 74108,
+      "questions_with_any_provenance": 74108,
+      "provenance_records_total": 142501,
+      "unique_gold_wikipedia_id": 36298
+    },
+    "dev": {
+      "path": "/home/suduvis/Studia/magisterka/rag/data/nq-dev-kilt.jsonl",
+      "questions": 2837,
+      "questions_with_any_provenance": 2837,
+      "provenance_records_total": 13554,
+      "unique_gold_wikipedia_id": 4274
+    },
+    "test": {
+      "path": "/home/suduvis/Studia/magisterka/rag/data/nq-test-kilt.jsonl",
+      "questions": 2837,
+      "questions_with_any_provenance": 2837,
+      "provenance_records_total": 5401,
+      "unique_gold_wikipedia_id": 2614
+    }
+  },
+  "coverage_unique_wikipedia_id": {
+    "train": 36298,
+    "dev": 4274,
+    "test": 2614,
+    "union": 39415
+  },
+  "overlaps_unique_wikipedia_id": {
+    "train_dev": 2055,
+    "train_test": 1688,
+    "dev_test": 349
+  }
+}

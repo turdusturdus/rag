@@ -1,0 +1,26 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Feb 06, 2026 11:15:29 AM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput with Java 21; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+	Command being timed: "python -m pyserini.index.lucene --collection JsonCollection --input data/ks/nq_seed42/ks_1over64/psgs_w100 --index indexes/bm25/nq_seed42/ks_1over64/lucene.psgs_w100 --generator DefaultLuceneDocumentGenerator --threads 4 --storePositions --storeDocvectors --storeRaw"
+	User time (seconds): 52.98
+	System time (seconds): 1.95
+	Percent of CPU this job got: 129%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:42.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 563292
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 12
+	Minor (reclaiming a frame) page faults: 136295
+	Voluntary context switches: 22565
+	Involuntary context switches: 2134
+	Swaps: 0
+	File system inputs: 64
+	File system outputs: 733368
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

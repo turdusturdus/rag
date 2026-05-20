@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "ratios": [
+    64,
+    512,
+    4096
+  ],
+  "pool_filtered_jsonl": "data/splits/nq_seed42/pool_filtered.jsonl",
+  "manifest_all_jsonl": "data/splits/nq_seed42/manifest_all.jsonl",
+  "base_counts_full_pool": {
+    "total": 79782,
+    "train": 63825,
+    "dev": 7978,
+    "test": 7979
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "ratio": 64,
+  "counts_qids": {
+    "train": 998,
+    "dev": 125,
+    "test": 125
+  },
+  "gold_pages_distribution": {
+    "1": 1230,
+    "2": 11,
+    "3plus": 7
+  },
+  "unique_gold_wikipedia_id_union": 1225,
+  "paths": {
+    "train_jsonl": "data/splits/nq_seed42/split_1over64/train.jsonl",
+    "dev_jsonl": "data/splits/nq_seed42/split_1over64/dev.jsonl",
+    "test_jsonl": "data/splits/nq_seed42/split_1over64/test.jsonl",
+    "qid_lists": {
+      "train": "data/splits/nq_seed42/split_1over64/qids.train.txt",
+      "dev": "data/splits/nq_seed42/split_1over64/qids.dev.txt",
+      "test": "data/splits/nq_seed42/split_1over64/qids.test.txt"
+    },
+    "gold_wids_union": "data/splits/nq_seed42/split_1over64/gold_wids_union.txt"
+  },
+  "written_jsonl": {
+    "train": 998,
+    "dev": 125,
+    "test": 125
+  },
+  "checks": {
+    "disjoint_splits": true,
+    "nested_wrt_previous_ratio": true
+  }
+}

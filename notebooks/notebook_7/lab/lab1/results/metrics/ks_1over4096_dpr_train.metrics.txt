@@ -1,0 +1,11 @@
+OrderedDict([   ('Rprec', 1.0),
+                ('precision@1', 1.0),
+                ('precision@5', 0.20000000000000004),
+                ('recall@5', 1.0),
+                ('success_rate@5', 1.0),
+                ('precision@10', 0.10000000000000002),
+                ('recall@10', 1.0),
+                ('success_rate@10', 1.0),
+                ('precision@20', 0.05000000000000001),
+                ('recall@20', 1.0),
+                ('success_rate@20', 1.0)])

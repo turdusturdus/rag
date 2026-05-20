@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-03-06T20:18:00",
+  "input_path": "/home/suduvis/Studia/magisterka/rag/data/kilt_knowledgesource.jsonl",
+  "output_path": "/home/suduvis/Studia/magisterka/rag/data/kilt_knowledgesource_preprocessed.jsonl",
+  "input_size_bytes": 37318876722,
+  "output_size_bytes": 17511159029,
+  "file_size_delta_bytes": 19807717693,
+  "file_size_delta_pct": 53.07693969610579,
+  "records_seen": 5903530,
+  "records_written": 5903530,
+  "records_skipped_empty_text": 0,
+  "compute_text_bytes": true,
+  "raw_text_bytes_utf8": 16947369114,
+  "clean_text_bytes_utf8": 16936504799,
+  "removed_text_bytes_utf8": 10864315,
+  "removed_text_pct_vs_raw_text": 0.06410620390055193,
+  "parallel": {
+    "num_workers": 4,
+    "chunksize": 64,
+    "start_method": "fork"
+  }
+}

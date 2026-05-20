@@ -1,0 +1,7 @@
+source_ratio	estimated_ratio	artifact	method	base_size_bytes	estimated_size_bytes	estimated_size_human	formula
+1/64	1/8	passages	corpus	492152325	3937218600	3.7 GB	1/64 * 8
+1/64	1/1	passages	corpus	492152325	31497748800	29 GB	1/64 * 64
+1/64	1/8	index	DPR	1195630512	9565044096	8.9 GB	1/64 * 8
+1/64	1/1	index	DPR	1195630512	76520352768	71 GB	1/64 * 64
+1/64	1/8	index	BM25	375484416	3003875328	2.8 GB	1/64 * 8
+1/64	1/1	index	BM25	375484416	24031002624	22 GB	1/64 * 64

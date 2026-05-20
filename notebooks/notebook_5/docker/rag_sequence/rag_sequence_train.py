@@ -81,7 +81,7 @@ def count_jsonl(path: Path) -> int:
 
 
 def log(message: str) -> None:
-    line = f"[RAG-SEQUENCE-NOPREBART] {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC | {message}"
+    line = f"[RAG-SEQUENCE-PREBART] {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC | {message}"
     print(line, flush=True)
     with open(LOG_PATH, "a", encoding="utf-8") as f:
         f.write(line + "\n")
@@ -102,6 +102,23 @@ def safe_extract_tar(tar_path: Path, target_dir: Path) -> None:
             if not str(member_path).startswith(str(target_dir)):
                 raise RuntimeError(f"Niebezpieczna ścieżka w archiwum tar: {member.name}")
         tf.extractall(target_dir)
+
+
+def find_hf_model_dir(root: Path) -> Optional[Path]:
+    """Znajdź katalog modelu HuggingFace po rozpakowaniu archiwum z notebook_4."""
+    root = Path(root)
+    candidates = [root] + [p for p in root.rglob("*") if p.is_dir()]
+    for p in candidates:
+        has_config = (p / "config.json").exists()
+        has_weights = (
+            (p / "pytorch_model.bin").exists()
+            or (p / "model.safetensors").exists()
+            or any(p.glob("pytorch_model-*.bin"))
+            or any(p.glob("model-*.safetensors"))
+        )
+        if has_config and has_weights:
+            return p
+    return None
 
 
 # ---------------------------------------------------------------------
@@ -481,6 +498,7 @@ MINIO_OUTPUT_PREFIX = env_str("MINIO_OUTPUT_PREFIX").rstrip("/")
 
 RETRIEVER_ARCHIVE_OBJECT = env_str("RETRIEVER_ARCHIVE_OBJECT")
 GENERATOR_MODEL_ID = env_str("GENERATOR_MODEL_ID", "facebook/bart-base")
+GENERATOR_ARCHIVE_OBJECT = env_str("GENERATOR_ARCHIVE_OBJECT", "").strip()
 
 DPR_QUESTION_MODEL = env_str(
     "DPR_QUESTION_MODEL",
@@ -561,7 +579,7 @@ client = Minio(
 )
 
 result: Dict[str, Any] = {
-    "test": "rag-sequence-finetuning-no-prebart",
+    "test": "rag-sequence-finetuning-with-pretrained-bart-generator",
     "ok": False,
     "token": TOKEN,
     "instance_label": INSTANCE_LABEL,
@@ -655,6 +673,8 @@ try:
     train_json = INPUT_DIR / "train.jsonl"
     dev_json = INPUT_DIR / "dev.jsonl"
     retriever_archive = INPUT_DIR / "retriever.tgz"
+    generator_archive = INPUT_DIR / "bart_generator.model.tar.gz"
+    generator_unpack_dir = INPUT_DIR / "bart_generator_unpack"
     log("download inputs")
 
     download_object(
@@ -671,6 +691,29 @@ try:
         compressed=True,
     )
     safe_extract_tar(retriever_archive, RETRIEVER_DIR)
+
+    generator_model_source = GENERATOR_MODEL_ID
+    generator_prefinetuned_before_rag = False
+    generator_hf_dir = None
+
+    if GENERATOR_ARCHIVE_OBJECT:
+        log(f"download pretrained BART generator from notebook_4: {GENERATOR_ARCHIVE_OBJECT}")
+        download_object(
+            GENERATOR_ARCHIVE_OBJECT,
+            generator_archive,
+            compressed=True,
+        )
+        safe_extract_tar(generator_archive, generator_unpack_dir)
+        generator_hf_dir = find_hf_model_dir(generator_unpack_dir)
+        if generator_hf_dir is None:
+            raise FileNotFoundError(
+                f"Nie znaleziono katalogu HuggingFace modelu w archiwum: {GENERATOR_ARCHIVE_OBJECT}"
+            )
+        generator_model_source = str(generator_hf_dir)
+        generator_prefinetuned_before_rag = True
+        log(f"using pre-finetuned BART generator: {generator_model_source}")
+    else:
+        log(f"using fallback generator from HuggingFace: {GENERATOR_MODEL_ID}")
 
     hf_dataset_dir = find_dataset_dir(RETRIEVER_DIR)
     faiss_index_path = first_file(RETRIEVER_DIR, ".faiss")
@@ -759,8 +802,8 @@ try:
     )
     question_encoder = DPRQuestionEncoder.from_pretrained(DPR_QUESTION_MODEL)
 
-    generator_tokenizer = AutoTokenizer.from_pretrained(GENERATOR_MODEL_ID)
-    generator = AutoModelForSeq2SeqLM.from_pretrained(GENERATOR_MODEL_ID)
+    generator_tokenizer = AutoTokenizer.from_pretrained(generator_model_source)
+    generator = AutoModelForSeq2SeqLM.from_pretrained(generator_model_source)
     generator.config.use_cache = False
 
     rag_config = RagConfig.from_question_encoder_generator_configs(
@@ -805,8 +848,11 @@ try:
     result["rag_model"] = {
         "initialized_ok": True,
         "class": "transformers.RagSequenceForGeneration",
-        "generator_initialized_from": GENERATOR_MODEL_ID,
-        "generator_prefinetuned_before_rag": False,
+        "generator_initialized_from": generator_model_source,
+        "generator_model_id_fallback": GENERATOR_MODEL_ID,
+        "generator_archive_object": GENERATOR_ARCHIVE_OBJECT,
+        "generator_hf_dir": str(generator_hf_dir) if generator_hf_dir else None,
+        "generator_prefinetuned_before_rag": generator_prefinetuned_before_rag,
         "trainable_parameter_counts": counts,
         "trains_question_encoder": counts["question_encoder_trainable"] > 0,
         "trains_generator": counts["generator_trainable"] > 0,
@@ -1130,8 +1176,11 @@ try:
         {
             "question_encoder_model": DPR_QUESTION_MODEL,
             "retriever_archive_object": RETRIEVER_ARCHIVE_OBJECT,
-            "generator_initialization": GENERATOR_MODEL_ID,
-            "generator_prefinetuned_before_rag": False,
+            "generator_initialization": generator_model_source,
+            "generator_model_id_fallback": GENERATOR_MODEL_ID,
+            "generator_archive_object": GENERATOR_ARCHIVE_OBJECT,
+            "generator_hf_dir": str(generator_hf_dir) if generator_hf_dir else None,
+            "generator_prefinetuned_before_rag": generator_prefinetuned_before_rag,
             "fixed_nonparametric_memory": result["fixed_nonparametric_memory"],
             "rag_model": result["rag_model"],
             "training": result["training"],

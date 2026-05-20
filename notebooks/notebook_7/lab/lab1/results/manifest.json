@@ -1,0 +1,247 @@
+{
+  "bundle_name": "table_evidence_minimal_20260513_102731",
+  "created_from_root": "/home/suduvis/Studia/magisterka/old_rag",
+  "purpose": "Minimal evidence bundle for KS/BM25/DPR table.",
+  "main_report": "reports/TABLE_VERIFICATION_README.md",
+  "reports": {
+    "table_values_summary": "reports/table_values_summary.tsv",
+    "metrics_extracted": "reports/metrics_extracted.tsv",
+    "sizes": "reports/sizes.tsv",
+    "bm25_build_times_and_sizes": "reports/bm25_build_times_and_sizes.tsv",
+    "dpr_build_times": "reports/dpr_build_times.tsv",
+    "estimated_sizes_from_1over64": "reports/estimated_sizes_from_1over64.tsv",
+    "copy_log": "reports/copy_log.tsv"
+  },
+  "files": [
+    {
+      "path": "bm25_time/bm25_index_1over4096.log",
+      "size_bytes": 4561,
+      "sha256": "c3ae9e97c0eebb9ac29000257811ded46d4bcddc713ce91b47a40af19fc2d46d"
+    },
+    {
+      "path": "bm25_time/bm25_index_1over4096.time.txt",
+      "size_bytes": 1279,
+      "sha256": "d88e6ae4b83fcd425a42ada73e22323279c5c27f0765f33d6b79b73c8d13f704"
+    },
+    {
+      "path": "bm25_time/bm25_index_1over512.log",
+      "size_bytes": 4560,
+      "sha256": "33d0ac4d2910eeff74d2292775a4ca76a0c6ce399611199868aabe0c57ae5397"
+    },
+    {
+      "path": "bm25_time/bm25_index_1over512.time.txt",
+      "size_bytes": 1280,
+      "sha256": "6e9da54954a17ffe881eb627c0bdcd4c6a4b717368e6d4164c57fd7e9e18b659"
+    },
+    {
+      "path": "bm25_time/bm25_index_1over64.log",
+      "size_bytes": 4559,
+      "sha256": "43b19db133f0a0e4434ba04500eb4ffa3c3fb2ee508a935523d1dd442e9b0366"
+    },
+    {
+      "path": "bm25_time/bm25_index_1over64.time.txt",
+      "size_bytes": 1282,
+      "sha256": "aee23e13fa62db9533bd70e8988bdadc1d9a2396c64dfb73067b8d514fe3cb40"
+    },
+    {
+      "path": "bm25_time/psgs_lines_1over4096.txt",
+      "size_bytes": 62,
+      "sha256": "c84661e4ac54f9fa17e78401c15ba6dc5fa38c49ff35b00a83552617b4034713"
+    },
+    {
+      "path": "bm25_time/psgs_lines_1over512.txt",
+      "size_bytes": 62,
+      "sha256": "1c3837a9ed15bf4558d427a7a7e6ff5da1048480965e0766c306fe01cd13ba9e"
+    },
+    {
+      "path": "bm25_time/psgs_lines_1over64.txt",
+      "size_bytes": 62,
+      "sha256": "75be04c9f3930e35e2c35cd498b4f618eceb89bf6edb91cd0c8e05b823781835"
+    },
+    {
+      "path": "dpr_meta/ks_1over4096.meta.json",
+      "size_bytes": 1085,
+      "sha256": "d5271cda11310145a4311ab5ac2cc6ffa129399e369eee2ac48482b89dc64fa1"
+    },
+    {
+      "path": "dpr_meta/ks_1over512.meta.json",
+      "size_bytes": 1088,
+      "sha256": "3af50841786dbe92f165a20721daf52902a2eedcf3d05176dff45531ea259b27"
+    },
+    {
+      "path": "dpr_meta/ks_1over64.meta.json",
+      "size_bytes": 1092,
+      "sha256": "0a604947034ee01b75a0cc4080038083d1d417223b4a4ed4da233643a716c676"
+    },
+    {
+      "path": "ks_stats/ks_1over4096.stats.json",
+      "size_bytes": 458,
+      "sha256": "44062f806f0995c42eb852b3fad550caa9963dc354fb40da8c9d0b84573090e5"
+    },
+    {
+      "path": "ks_stats/ks_1over512.stats.json",
+      "size_bytes": 461,
+      "sha256": "3aaf5e1fe7a46c3b0c9fb85388a94ca2c5cab1c824e83451e86e0e173d1a015f"
+    },
+    {
+      "path": "ks_stats/ks_1over64.stats.json",
+      "size_bytes": 460,
+      "sha256": "405a685df9c29eb9c28082e67253c2d7ec13cea5e55f0912cb889107d501b071"
+    },
+    {
+      "path": "ks_stats/split_1over4096.stats.json",
+      "size_bytes": 919,
+      "sha256": "802d9681139bbe45461557e1f89b56ea2c88b71f335d6961bd6e8385e7eb0683"
+    },
+    {
+      "path": "ks_stats/split_1over512.stats.json",
+      "size_bytes": 919,
+      "sha256": "2250cb9f358627d28518aa18c6ee3c6370e52a91463ecfa1b2bac6c13bc96124"
+    },
+    {
+      "path": "ks_stats/split_1over64.stats.json",
+      "size_bytes": 918,
+      "sha256": "8eef3d8d1b426a97763e1b11354e71fc5c330c1e85e707aedf0121202ad529f6"
+    },
+    {
+      "path": "ks_stats/splits_meta.json",
+      "size_bytes": 308,
+      "sha256": "0e3c746312087fc06a601ac2153a76e69663885a5e04be72807fac271ec512b1"
+    },
+    {
+      "path": "metrics/ks_1over4096_bm25_train.metrics.txt",
+      "size_bytes": 483,
+      "sha256": "945e8ce393c4d1ba8bb90b1692f78f0cfe379700bfa442d56238903337936d52"
+    },
+    {
+      "path": "metrics/ks_1over4096_dpr_train.metrics.txt",
+      "size_bytes": 467,
+      "sha256": "216065f7dcf56b49a4d07ec8108a5b3d8d016209cb471e9c4a42e8571d233d59"
+    },
+    {
+      "path": "metrics/ks_1over512_bm25_train.metrics.txt",
+      "size_bytes": 520,
+      "sha256": "9934c52ccc09552e8b617ad405ed9b0b5140bf8ca87de195581cdddd92053c33"
+    },
+    {
+      "path": "metrics/ks_1over512_dpr_train.metrics.txt",
+      "size_bytes": 494,
+      "sha256": "29e1b3d0aaf0809676bbec9f348a5b90fbdea4e92bb29562456f99b669e548e4"
+    },
+    {
+      "path": "metrics/ks_1over64_bm25_train.metrics.txt",
+      "size_bytes": 587,
+      "sha256": "cd0801478705f38643c52d15e7f96a5274028d0a70960ecd67cdd1b20f66972c"
+    },
+    {
+      "path": "metrics/ks_1over64_dpr_train.metrics.txt",
+      "size_bytes": 586,
+      "sha256": "fb3ba7bfa548c515269f04b705036d9a7b9e91d46f7eafa1e7d7ac5c2a92fa9f"
+    },
+    {
+      "path": "reports/TABLE_VERIFICATION_README.md",
+      "size_bytes": 1223,
+      "sha256": "9515c9c4ed3f9c4bab8c6ddba912144b0835f25f837a3c53330298870efc9603"
+    },
+    {
+      "path": "reports/bm25_build_times_and_sizes.tsv",
+      "size_bytes": 365,
+      "sha256": "94cb04b321deb4ff72ca9ac2b23ce72a6289ac76643bb427d395efc2fdbf520d"
+    },
+    {
+      "path": "reports/copy_log.tsv",
+      "size_bytes": 4921,
+      "sha256": "a5c6f2d70d990543312037b7390c0dfb8739ffbd2596d8947a05252c98433a21"
+    },
+    {
+      "path": "reports/dpr_build_times.tsv",
+      "size_bytes": 328,
+      "sha256": "e69fdf5479fa1c7e2e2c6b1348dd54d283387a684dc267a1f44639797fd4b71d"
+    },
+    {
+      "path": "reports/estimated_sizes_from_1over64.tsv",
+      "size_bytes": 466,
+      "sha256": "ed2aaf022c76597527ce8d725b23033f1077a4c75127a5aceb74a643d8086103"
+    },
+    {
+      "path": "reports/metrics_extracted.tsv",
+      "size_bytes": 451,
+      "sha256": "e8cc954fbadf373cb3b19d5723a8dec0685c3c6fe8ab936c46f384b636ee87c6"
+    },
+    {
+      "path": "reports/sizes.tsv",
+      "size_bytes": 990,
+      "sha256": "0ad0649d4ee19fc0febb4094215f24f0170d3d41977dc931a5582f9a33de9eb3"
+    },
+    {
+      "path": "reports/table_values_summary.tsv",
+      "size_bytes": 1693,
+      "sha256": "5ada0e8bc29710e0b0c0e1b2460ea2e0726ddcffce92fb186c8ef20c98d4aeb1"
+    },
+    {
+      "path": "scripts/README.md",
+      "size_bytes": 6889,
+      "sha256": "863ee88ec8f36cd9b7a44dba687c696f434704b5ae90532b6e9eb1760e0671d1"
+    },
+    {
+      "path": "scripts/pyproject.toml",
+      "size_bytes": 447,
+      "sha256": "e35d82829b0f93bdac3cfc38430bdc51b89adeb5cdc448ae9f342c7d5f600713"
+    },
+    {
+      "path": "scripts/runs__bm25_time_test_512.sh",
+      "size_bytes": 1222,
+      "sha256": "3a50b8c3529cf7f3337169b940597e13cbde7e94df95c62f9aa27c4508bf94cf"
+    },
+    {
+      "path": "scripts/runs__grid__run_all_retrieval.sh",
+      "size_bytes": 15066,
+      "sha256": "b82b6fdc1aa8835da58c1458b254f05fd79fcfdeb897533bc96aca3e74f366e2"
+    },
+    {
+      "path": "scripts/runs__grid__run_pipeline_all.sh",
+      "size_bytes": 3510,
+      "sha256": "77527c1a9506d19cfb3fca803f6328c7dbe5a12255b555a25f014aabd350e5dc"
+    },
+    {
+      "path": "scripts/src__scripts__build_faiss_dpr_index.py",
+      "size_bytes": 11860,
+      "sha256": "bd2604ad4fc4d25d1536290c7844e17994b40de8a04b9df825f5b14e164838e8"
+    },
+    {
+      "path": "scripts/src__scripts__build_nested_ks.py",
+      "size_bytes": 7362,
+      "sha256": "aa6ea41ebcb8a531c20999e37a5a6c3d52d06a5f4aaf6d0a53b191d535ac8638"
+    },
+    {
+      "path": "scripts/src__scripts__gen_retrieval_grid_sh.py",
+      "size_bytes": 4722,
+      "sha256": "53bd8bd816e3cff4b0546a5abb0549484bcfa6a2e8f13b10ed1d75c09b49fbd1"
+    },
+    {
+      "path": "scripts/src__scripts__make_index_bundles.py",
+      "size_bytes": 8060,
+      "sha256": "3165730c0392d95c38615a0522eab507ef1d51e995ffccb700b94b79d798111e"
+    },
+    {
+      "path": "scripts/src__scripts__make_psgs_w100_local.py",
+      "size_bytes": 2887,
+      "sha256": "2c4674f80056f7976a3910f29e89f0a2090c0a7b7da0368d5b79bb87755d5b60"
+    },
+    {
+      "path": "scripts/src__scripts__prepare_nested_splits_nq.py",
+      "size_bytes": 10230,
+      "sha256": "a1c2aeffe0115bba9d602e0afb84bee8c718ad52a86ad1d85d47c141aa9a5d72"
+    },
+    {
+      "path": "scripts/src__scripts__run_bm25_retrieval_kilt.py",
+      "size_bytes": 2825,
+      "sha256": "a2a87385c4ceb4a5406a2db527f6f159b0f136a148c9ed61dfdbb3d3138260e5"
+    },
+    {
+      "path": "scripts/src__scripts__run_dpr_retrieval_kilt.py",
+      "size_bytes": 3047,
+      "sha256": "e23069f4244aa63a29deacd4bf12ae45e420d8a1e4c4e176d36e5789abc8f9b4"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+ratio	elapsed_sec	elapsed_hms	file_system_outputs	index_size_bytes_from_fs_outputs	index_size_human_from_fs_outputs	file
+1/64	42.31	00:00:42	733368	375484416	358 MB	bm25_time/bm25_index_1over64.time.txt
+1/512	7.59	00:00:08	91704	46952448	45 MB	bm25_time/bm25_index_1over512.time.txt
+1/4096	2.86	00:00:03	11472	5873664	5.6 MB	bm25_time/bm25_index_1over4096.time.txt

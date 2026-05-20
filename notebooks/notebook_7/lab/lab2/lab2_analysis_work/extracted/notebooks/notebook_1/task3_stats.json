@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-03-08T20:19:52",
+  "input_path": "/home/suduvis/Studia/magisterka/rag/data/kilt_knowledgesource_preprocessed.jsonl",
+  "output_path": "/home/suduvis/Studia/magisterka/rag/data/psgs_w100.jsonl",
+  "input_size_bytes": 17511159029,
+  "output_size_bytes": 19972002525,
+  "pages_seen": 5903530,
+  "pages_with_any_passage": 5727483,
+  "passages_written": 28156179,
+  "words_per_chunk": 100,
+  "min_words": 20,
+  "avg_words_per_passage": 92.34067289457138,
+  "hist_word_counts": {
+    "labels": [
+      "20-29",
+      "30-39",
+      "40-49",
+      "50-59",
+      "60-69",
+      "70-79",
+      "80-89",
+      "90-99",
+      "100"
+    ],
+    "counts": [
+      781826,
+      733392,
+      682536,
+      597710,
+      555367,
+      523069,
+      495818,
+      472157,
+      23314304
+    ]
+  },
+  "parallel": {
+    "num_workers": 4,
+    "chunksize": 16,
+    "start_method": "fork"
+  },
+  "limit_pages": 0
+}

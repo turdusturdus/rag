@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-kilt-nq"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = [
+  "kilt @ git+https://github.com/facebookresearch/KILT.git@2130aafaaee0671bdbd03d781b1fa57ee02650d2",
+  "drqa @ git+https://github.com/facebookresearch/DrQA.git"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

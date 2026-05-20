@@ -1,0 +1,544 @@
+{
+  "test": "rag6-h1-epochs-experiments",
+  "ok": false,
+  "token": "RAG6H1_OK_21984acb22b6",
+  "bundle_name": "dataset_ks_100MB__tasks_3pct",
+  "instance_label": "rag-notebook-6-h1-epochs",
+  "container_image": "turdusturdus/rag6-h1-train:latest",
+  "created_at": "2026-05-07T10:13:39Z",
+  "hostname": "04cc1a9f5891",
+  "vast_instance_id": "",
+  "vast_offer_documentation_only": {
+    "id": 36186191,
+    "machine_id": 99580,
+    "market_type": "ondemand",
+    "gpu_name": "RTX 5090",
+    "num_gpus": 1,
+    "gpu_ram": 32607,
+    "dph_total": 0.6176296296296296,
+    "dlperf_per_dphtotal": 322.04324387896276,
+    "inet_up": 3443.8,
+    "inet_down": 4291.6,
+    "inet_down_cost_per_gb": 0.0006510416666666666,
+    "cuda_max_good": 13.0,
+    "direct_port_count": 124,
+    "country": null,
+    "country_code": null,
+    "continent": null,
+    "europe_allowed": true,
+    "europe_reject_reason": null,
+    "user_filter_allowed": true,
+    "user_filter_reject_reason": null
+  },
+  "training_mode": "continuous_single_run_with_epoch_checkpoints",
+  "checkpoint_epochs": [
+    1,
+    2,
+    3,
+    5,
+    8
+  ],
+  "financial_cost_policy": {
+    "vast_offer_fields_are_documentation_only": true,
+    "not_used_for_stabilization": [
+      "dph_total",
+      "dlperf_per_dphtotal",
+      "inet_down_cost",
+      "real_gpu_rental_cost"
+    ]
+  },
+  "gpu": {
+    "cuda_available": true,
+    "device": "cuda",
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 5090",
+    "torch_version": "2.7.0+cu128",
+    "torch_cuda_version": "12.8",
+    "smoke_test": {
+      "ok": true,
+      "value": 1.099158763885498
+    }
+  },
+  "fixed_nonparametric_memory": {
+    "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz",
+    "faiss_index_fixed": true,
+    "document_embeddings_fixed": true,
+    "dpr_context_encoder_representations_fixed": true,
+    "dpr_context_encoder_trained_in_h1": false
+  },
+  "dataset": {
+    "train": {
+      "source_path": "/workspace/rag6_h1_job/input/train.jsonl",
+      "output_path": "/workspace/rag6_h1_job/dataset/train.rag_sequence.jsonl",
+      "split_name": "train",
+      "source_rows": 2432,
+      "written": 2432,
+      "skipped_no_answer_or_invalid": 0,
+      "max_samples": 0,
+      "preview": [
+        {
+          "id": "5459588345445146692",
+          "question": "who has the most followers on instagram in the world",
+          "target": "Instagram",
+          "answers": [
+            "Instagram"
+          ]
+        },
+        {
+          "id": "-3004924164988825720",
+          "question": "who's doing the halftime show in 2018",
+          "target": "Justin Timberlake",
+          "answers": [
+            "Justin Timberlake"
+          ]
+        },
+        {
+          "id": "7933393583242822413",
+          "question": "when did the nba institute the 3 point shot",
+          "target": "1979 -- 80 season",
+          "answers": [
+            "1979 -- 80 season"
+          ]
+        }
+      ]
+    },
+    "eval": {
+      "source_path": "/workspace/rag6_h1_job/input/dev.jsonl",
+      "output_path": "/workspace/rag6_h1_job/dataset/dev.rag_sequence.jsonl",
+      "split_name": "dev",
+      "source_rows": 669,
+      "written": 669,
+      "skipped_no_answer_or_invalid": 0,
+      "max_samples": 0,
+      "preview": [
+        {
+          "id": "-143054837169120955",
+          "question": "where are the giant redwoods located in california",
+          "target": "Humboldt County",
+          "answers": [
+            "Humboldt County",
+            "the coast of northern California",
+            "from the northern California coast north to the southern Oregon Coast",
+            "Del Norte County"
+          ]
+        },
+        {
+          "id": "4892429640540595424",
+          "question": "who has made the most premier league appearances",
+          "target": "Gareth Barry",
+          "answers": [
+            "Gareth Barry"
+          ]
+        },
+        {
+          "id": "5533906981191706877",
+          "question": "who was the first chief minister of west bengal",
+          "target": "Prafulla Chandra Ghosh",
+          "answers": [
+            "Prafulla Chandra Ghosh",
+            "Prafulla Chandra Ghosh of the Indian National Congress"
+          ]
+        }
+      ]
+    },
+    "eval_split": "dev"
+  },
+  "retriever": {
+    "loaded_ok": true,
+    "hf_dataset_dir": "/workspace/rag6_h1_job/retriever/rag_retriever_artifacts/hf_dataset",
+    "faiss_index_path": "/workspace/rag6_h1_job/retriever/rag_retriever_artifacts/hf_passages.faiss",
+    "dataset_num_rows": 148102,
+    "faiss_ntotal": 148102,
+    "n_docs": 10
+  },
+  "experiments_requested": [
+    {
+      "experiment_id": "s01_epochs_1_01",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 1,
+      "epochs": 1,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_1_01",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_1_01/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_1_01",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_1_01/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_2_02",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 2,
+      "epochs": 2,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_2_02",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_2_02/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_2_02",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_2_02/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_3_03",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 3,
+      "epochs": 3,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_3_03",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_3_03/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_3_03",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_3_03/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_5_04",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 5,
+      "epochs": 5,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_5_04",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_5_04/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_5_04",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_5_04/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    },
+    {
+      "experiment_id": "s01_epochs_8_05",
+      "stage": 1,
+      "hypothesis": "H1",
+      "tested_parameter": "epochs",
+      "tested_value": 8,
+      "epochs": 8,
+      "n_docs": 10,
+      "learning_rate": 3e-05,
+      "gpu_session_group": "H1_epochs_single_gpu_session",
+      "depends_on_stable_epochs": null,
+      "depends_on_stable_n_docs": null,
+      "status": "planned",
+      "artifact_prefix": "experiments/stage_1/s01_epochs_8_05",
+      "locked_parameters": {
+        "n_docs": 10,
+        "learning_rate": 3e-05,
+        "generator_start": "raw facebook/bart-base",
+        "retriever_archive_object": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz"
+      },
+      "dependency_state": "ready_after_section_3_1",
+      "artifact_paths": {
+        "local_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05",
+        "local_config": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/experiment_config.json",
+        "local_report": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/experiment_report.json",
+        "local_train_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/train.log",
+        "local_eval_log": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/eval.log",
+        "local_predictions": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/predictions.kilt.jsonl",
+        "local_downstream_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/downstream.metrics.txt",
+        "local_retrieval_metrics": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/retrieval.metrics.txt",
+        "local_model_dir": "/home/suduvis/Studia/magisterka/rag/notebooks/notebook_6/experiments/stage_1/s01_epochs_8_05/model",
+        "minio_prefix": "section-3-2/experiments/stage-1/s01_epochs_8_05",
+        "report_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/reports/experiment_report.json",
+        "model_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/model/rag_sequence_model.tar.gz",
+        "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/predictions/predictions.kilt.jsonl",
+        "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/metrics/downstream.metrics.txt",
+        "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/metrics/retrieval.metrics.txt",
+        "logs_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/logs/experiment.log",
+        "status_finished_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/status/finished.json",
+        "status_error_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/status/error.json"
+      },
+      "report_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/reports/experiment_report.json",
+      "model_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/model/rag_sequence_model.tar.gz",
+      "predictions_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/predictions/predictions.kilt.jsonl",
+      "downstream_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/metrics/downstream.metrics.txt",
+      "retrieval_metrics_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/metrics/retrieval.metrics.txt",
+      "logs_object": "section-3-2/experiments/stage-1/s01_epochs_8_05/logs/experiment.log",
+      "eval_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+      "train_set_path": "/home/suduvis/Studia/magisterka/rag/dataset_ks_100MB__tasks_3pct/train.jsonl",
+      "models": {
+        "dpr_question": "facebook/dpr-question_encoder-single-nq-base",
+        "generator_start": "facebook/bart-base",
+        "rag_retriever_base": "facebook/rag-sequence-nq"
+      },
+      "training_policy": {
+        "train_question_encoder": true,
+        "train_generator": true,
+        "train_context_encoder": false,
+        "bart_prefinetuning": false,
+        "fixed_retriever": true,
+        "fixed_faiss_index": true,
+        "fixed_document_embeddings": true,
+        "seed": 42
+      }
+    }
+  ],
+  "experiments": [],
+  "result_rows": [],
+  "minio": {
+    "endpoint": "217.154.250.152:9010",
+    "bucket": "rag-test",
+    "input_prefix": "section-3-3/input/dataset_ks_100MB__tasks_3pct",
+    "output_prefix": "section-3-3/output/RAG6H1_OK_21984acb22b6",
+    "downloads": [
+      {
+        "object_name": "section-3-3/input/dataset_ks_100MB__tasks_3pct/train.jsonl",
+        "local_path": "/workspace/rag6_h1_job/input/train.jsonl",
+        "size_bytes": 1527311,
+        "compressed": false
+      },
+      {
+        "object_name": "section-3-3/input/dataset_ks_100MB__tasks_3pct/dev.jsonl",
+        "local_path": "/workspace/rag6_h1_job/input/dev.jsonl",
+        "size_bytes": 1976750,
+        "compressed": false
+      },
+      {
+        "object_name": "section-3-1/output/RAG6RET_OK_2abab0cd58de/retriever/rag_retriever_artifacts.tar.gz",
+        "local_path": "/workspace/rag6_h1_job/input/retriever_artifacts.tar.gz",
+        "size_bytes": 929402906,
+        "compressed": true
+      }
+    ],
+    "uploads": [],
+    "status_uploads": [
+      {
+        "stage": "started",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_21984acb22b6/status/started.json",
+        "etag": "2e28ddf0db22ac6843d0d5f225ae9400",
+        "size_bytes": 380
+      },
+      {
+        "stage": "gpu-smoke-ok",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_21984acb22b6/status/gpu-smoke-ok.json",
+        "etag": "4184ab2958ced9fd785821f5f44704c4",
+        "size_bytes": 111
+      },
+      {
+        "stage": "datasets-built",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_21984acb22b6/status/datasets-built.json",
+        "etag": "082bfe4b828f4f8e1d0f53823f04eadc",
+        "size_bytes": 101
+      },
+      {
+        "stage": "retriever-loaded",
+        "ok": true,
+        "object_name": "section-3-3/output/RAG6H1_OK_21984acb22b6/status/retriever-loaded.json",
+        "etag": "63fe88d6f4c2cd3be695836718641bfd",
+        "size_bytes": 97
+      }
+    ],
+    "all_uploads_ok": false
+  },
+  "status": "error",
+  "error": "RuntimeError('CUDA error: device-side assert triggered\\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\\n')",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/rag_h1_experiments.py\", line 1185, in <module>\n    reports, rows = run_h1_continuous(train_rows, eval_rows, eval_json)\n  File \"/app/rag_h1_experiments.py\", line 822, in run_h1_continuous\n    out = model(**batch, n_docs=n_docs, exclude_bos_score=True, reduce_loss=False)\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/models/rag/modeling_rag.py\", line 814, in forward\n    outputs = self.rag(\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/models/rag/modeling_rag.py\", line 609, in forward\n    gen_outputs = self.generator(\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/utils/generic.py\", line 900, in wrapper\n    output = func(self, *args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/models/bart/modeling_bart.py\", line 926, in forward\n    outputs: Seq2SeqModelOutput = self.model(\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/utils/generic.py\", line 900, in wrapper\n    output = func(self, *args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/models/bart/modeling_bart.py\", line 773, in forward\n    decoder_outputs: BaseModelOutputWithPastAndCrossAttentions = self.decoder(\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/utils/generic.py\", line 976, in wrapper\n    output = func(self, *args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/utils/output_capturing.py\", line 248, in wrapper\n    outputs = func(self, *args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/models/bart/modeling_bart.py\", line 634, in forward\n    attention_mask = create_causal_mask(\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/utils/deprecation.py\", line 171, in wrapped_func\n    return func(*args, **kwargs)\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/masking_utils.py\", line 983, in create_causal_mask\n    causal_mask = mask_interface(\n  File \"/opt/venv/lib/python3.10/site-packages/transformers/masking_utils.py\", line 612, in eager_mask\n    mask = torch.where(mask, torch.tensor(0.0, device=mask.device, dtype=dtype), min_dtype)\nRuntimeError: CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n"
+}

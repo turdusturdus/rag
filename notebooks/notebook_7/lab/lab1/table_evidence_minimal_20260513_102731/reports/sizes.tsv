@@ -1,0 +1,10 @@
+ratio	artifact	method	source	path_or_file	size_bytes	size_human_du	size_human_table_style
+1/64	passages	corpus	du	data/ks/nq_seed42/ks_1over64/psgs_w100/psgs_w100.jsonl	492152325	470M	469 MB
+1/64	index	DPR	du	indexes/dpr/nq_seed42/ks_1over64/faiss.dpr_flatip	1195630512	1.2G	1.1 GB
+1/64	index	BM25	gnu_time_file_system_outputs	bm25_time/bm25_index_1over64.time.txt	375484416	358 MB	358 MB
+1/512	passages	corpus	du	data/ks/nq_seed42/ks_1over512/psgs_w100/psgs_w100.jsonl	60548312	58M	58 MB
+1/512	index	DPR	du	indexes/dpr/nq_seed42/ks_1over512/faiss.dpr_flatip	147259274	141M	140 MB
+1/512	index	BM25	gnu_time_file_system_outputs	bm25_time/bm25_index_1over512.time.txt	46952448	45 MB	45 MB
+1/4096	passages	corpus	du	data/ks/nq_seed42/ks_1over4096/psgs_w100/psgs_w100.jsonl	7241171	7.0M	6.9 MB
+1/4096	index	DPR	du	indexes/dpr/nq_seed42/ks_1over4096/faiss.dpr_flatip	17658279	17M	17 MB
+1/4096	index	BM25	gnu_time_file_system_outputs	bm25_time/bm25_index_1over4096.time.txt	5873664	5.6 MB	5.6 MB

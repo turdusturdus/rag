@@ -1,0 +1,40 @@
+{
+  "ctx_model": "facebook/dpr-ctx_encoder-single-nq-base",
+  "device": "cpu",
+  "batch_size": 16,
+  "max_length": 256,
+  "progress_mode": "lines",
+  "index_type": "IndexFlatIP",
+  "vectors": 387527,
+  "dim": 768,
+  "seen_lines": 387527,
+  "seen_valid": 387527,
+  "skipped": 0,
+  "batches": 24221,
+  "elapsed_sec": 50467.333933115005,
+  "avg_vectors_per_sec": 7.678769013508707,
+  "avg_lines_per_sec": 7.678769013508707,
+  "avg_mib_per_sec": 0.009300135266391545,
+  "threads": {
+    "num_threads_arg": 4,
+    "interop_threads_arg": 1,
+    "torch_num_threads": 4,
+    "torch_interop_threads": 1,
+    "env": {
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "VECLIB_MAXIMUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4"
+    }
+  },
+  "files": {
+    "index": "indexes/dpr/nq_seed42/ks_1over64/faiss.dpr_flatip/index",
+    "docid": "indexes/dpr/nq_seed42/ks_1over64/faiss.dpr_flatip/docid"
+  },
+  "corpus": {
+    "path": "data/ks/nq_seed42/ks_1over64/psgs_w100/psgs_w100.jsonl",
+    "size_bytes": 492152325,
+    "bytes_read": 492152325
+  }
+}
