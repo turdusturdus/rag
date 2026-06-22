@@ -1,0 +1,15 @@
+1. krótszy rozdzial 8.4
+2. 7.5 lekko powtarza informacje z 7.1 i 8.3.
+Chodzi głównie o stałość indeksu FAISS, embeddingów i DPR context encodera oraz opis H2/H3 . Nie jest to rażące, bo w 7.5 pełni funkcję planu badania, a w 8.3/8.4 funkcję wynikową i interpretacyjną. Można jednak skrócić fragment o H2/H3 w 7.5 do 2–3 zdań, zostawiając szczegółowy kosztorys w 8.3 i 8.4.
+3. W 8.4 zdanie “Wyniki potwierdzają hipotezę B2-H1” jest trochę zbyt mocne.
+Sam później uczciwie piszesz, że badanie było wykonane dla jednego seedu i jednej trajektorii treningu, więc wnioski trzeba formułować precyzyjnie . Lepiej brzmiałoby:
+„Wyniki są zgodne z hipotezą B2-H1 w badanym ustawieniu eksperymentalnym.”
+To usuwa nadmierną kategoryczność.
+4. W 8.3 pojawia się “downstream accuracy / EM”, ale w głównej tabeli nie ma accuracy.
+W tabeli wyników są eval_loss, F1, ROUGE-L, KILT F1, KILT ROUGE-L, R-Precision i Recall@20 . Potem w tabeli interpretacyjnej piszesz, że „downstream accuracy / EM” jest najlepsze po 3 epokach . EM pojawia się dopiero później jako Local exact match . To nie jest duży błąd, ale warto ujednolicić: albo dodać accuracy/EM do głównej tabeli, albo
+5. Sformułowanie o koszcie “treningu generatora” w 7.5 może być lekko zawężające.
+Piszesz, że koszt rośnie „nie tylko przez sam trening generatora”, ale dalej wskazujesz, że trenowane były zarówno DPR question encoder, jak i BART
+6. Warto ujednolicić zapis nazw metryk.
+W tekście występują warianty typu KILT-f1, KILT F1, downstream_f1, downstream F1, retrieval_recall_at_20, Recall@20 . To drobiazg redakcyjny, ale w pracy technicznej warto trzymać jeden zapis, np. KILT F1, downstream F1, Recall@20.
+7. Słowo “zarzucono” jest zrozumiałe, ale trochę potoczne/ostre.
+W kilku miejscach brzmi dobrze, bo jasno oddaje decyzję, ale w finalnej pracy bardziej akademicko brzmiałoby: „odstąpiono od realizacji”, „zrezygnowano z dalszej realizacji” albo „nie wykonano ze względu na koszt obliczeniowy”. Szczególnie w 7.5 i 8.4 możesz to lekko złagodzić .
