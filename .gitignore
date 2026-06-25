@@ -55,6 +55,9 @@ minio/bin
 
 **/lab*/old/
 
+**/notebook*/old/**
+**/lab*/old/**
+
 *.zip
 
 tree.txt
