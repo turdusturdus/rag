@@ -50,3 +50,11 @@ dataset*
 artifacts/
 
 minio/bin
+
+**/notebook*/old/
+
+**/lab*/old/
+
+*.zip
+
+tree.txt

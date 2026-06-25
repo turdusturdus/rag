@@ -1,4 +1,0 @@
-zrealizuj rozdzialy 7.6, 8.5 i 8.6
-staraj się unikać powtórzeń względem istniejących rozdziałów
-pozostałe rozdziały zostaw tak jak są chyba, że uważasz, że konieczna jest ich poprawka w celu utrzymania spójności całej pracy względem nowo roealizowanych rozdziałów
-staraj się osadzać pliki png z obrazami wykresów z notebooka lab3.ipynb(tak jak w poprzednich badaniach; nie musisz wykorzystwac wszystkich wykresow z notebooka, tylko te najważniejsze)
